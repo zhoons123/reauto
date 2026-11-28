@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost Ark KR Official Update Tracker</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --blue: #38bdf8;
+      --purple: #c084fc;
+      --green: #34d399;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+    .badge-live {
+      font-size: 0.72rem;
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.8rem; }
+    .kpi-val { font-size: 1.6rem; font-weight: 700; margin-top: 6px; }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    input[type="text"] {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      min-width: 240px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    th { background: rgba(15, 23, 42, 0.6); color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .cat {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .cat-Update { background: rgba(56, 189, 248, 0.15); color: var(--blue); }
+    .cat-Balance { background: rgba(192, 132, 252, 0.15); color: var(--purple); }
+    .cat-General { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .status-OK { color: var(--green); font-weight: 700; }
+    .status-ERR { color: var(--red); font-weight: 700; }
+    .empty { text-align: center; padding: 32px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Lost Ark KR Update Tracker <span class="badge-live">GAS + RSS Live</span></h1>
+        <p class="subtitle">공식 홈페이지 업데이트 색인 자동 수집 · 중복 제거 · 시간순 정렬 파이프라인</p>
+      </div>
+      <button id="syncBtn" onclick="triggerSync()">▶ Run syncLostArkKR()</button>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Total Updates</div>
+        <div class="kpi-val" id="kpiTotal">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Update / Patch</div>
+        <div class="kpi-val" style="color: var(--blue);" id="kpiUpdate">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Balance / Class</div>
+        <div class="kpi-val" style="color: var(--purple);" id="kpiBalance">-</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Last Sync Status</div>
+        <div class="kpi-val" id="kpiStatus">-</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setCategory('ALL', this)">All</button>
+        <button class="tab-btn" onclick="setCategory('Update', this)">Update</button>
+        <button class="tab-btn" onclick="setCategory('Balance', this)">Balance</button>
+        <button class="tab-btn" onclick="setCategory('General', this)">General</button>
+      </div>
+      <input type="text" id="searchInput" placeholder="제목 키워드 검색..." oninput="renderTable()" />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 150px;">Published At</th>
+          <th style="width: 110px;">Category</th>
+          <th>Title</th>
+          <th style="width: 90px;">Link</th>
+        </tr>
+      </thead>
+      <tbody id="noticeBody">
+        <tr><td colspan="4" class="empty">Google Sheets에서 데이터를 불러오는 중...</td></tr>
+      </tbody>
+    </table>
+
+    <h2 style="font-size: 1.05rem; margin-bottom: 12px;">Execution Logs (Recent 20)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 170px;">Executed At</th>
+          <th style="width: 90px;">Status</th>
+          <th style="width: 110px;">Added</th>
+          <th style="width: 120px;">Duration</th>
+          <th>Error Message</th>
+        </tr>
+      </thead>
+      <tbody id="logBody">
+        <tr><td colspan="5" class="empty">로그 로딩 중...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    let allNotices = [];
+    let currentCategory = 'ALL';
+
+    window.onload = loadData;
+
+    function loadData() {
+      google.script.run
+        .withSuccessHandler(data => {
+          allNotices = data.notices || [];
+          renderKPI(data);
+          renderTable();
+          renderLogs(data.logs || []);
+        })
+        .withFailureHandler(err => {
+          document.getElementById('noticeBody').innerHTML =
+            `<tr><td colspan="4" class="empty">데이터 로드 실패: ${err.message}</td></tr>`;
+        })
+        .getDashboardData();
+    }
+
+    function triggerSync() {
+      const btn = document.getElementById('syncBtn');
+      btn.disabled = true;
+      btn.textContent = '수집 및 정렬 실행 중...';
+
+      google.script.run
+        .withSuccessHandler(() => {
+          btn.disabled = false;
+          btn.textContent = '▶ Run syncLostArkKR()';
+          loadData();
+        })
+        .withFailureHandler(err => {
+          alert('실행 오류: ' + err.message);
+          btn.disabled = false;
+          btn.textContent = '▶ Run syncLostArkKR()';
+        })
+        .syncLostArkKR();
+    }
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      renderTable();
+    }
+
+    function renderKPI(data) {
+      document.getElementById('kpiTotal').textContent = allNotices.length;
+      document.getElementById('kpiUpdate').textContent = allNotices.filter(n => n.category === 'Update').length;
+      document.getElementById('kpiBalance').textContent = allNotices.filter(n => n.category === 'Balance').length;
+      const lastLog = (data.logs && data.logs[0]) ? data.logs[0].status : '-';
+      const statusEl = document.getElementById('kpiStatus');
+      statusEl.textContent = lastLog;
+      statusEl.className = 'kpi-val ' + (lastLog === 'OK' ? 'status-OK' : lastLog === 'ERR' ? 'status-ERR' : '');
+    }
+
+    function renderTable() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = allNotices.filter(n => {
+        const matchCat = currentCategory === 'ALL' || n.category === currentCategory;
+        const matchKw = !keyword || n.title.toLowerCase().includes(keyword);
+        return matchCat && matchKw;
+      });
+
+      const tbody = document.getElementById('noticeBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="empty">표시할 업데이트 내역이 없습니다.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(n => `
+        <tr>
+          <td style="color: var(--muted);">${escapeHtml(n.published_at)}</td>
+          <td><span class="cat cat-${escapeHtml(n.category)}">${escapeHtml(n.category)}</span></td>
+          <td>${escapeHtml(n.title)}</td>
+          <td><a href="${escapeHtml(n.url)}" target="_blank" rel="noopener">원문 ↗</a></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderLogs(logs) {
+      const tbody = document.getElementById('logBody');
+      if (logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty">실행 로그가 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = logs.map(l => `
+        <tr>
+          <td style="color: var(--muted);">${escapeHtml(l.executed_at)}</td>
+          <td class="status-${escapeHtml(l.status)}">${escapeHtml(l.status)}</td>
+          <td>+${l.added_count}건</td>
+          <td>${l.duration_ms} ms</td>
+          <td style="color: var(--muted);">${escapeHtml(l.error_message)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
