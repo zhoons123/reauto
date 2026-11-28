@@ -1,315 +1,520 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lost Ark KR Official Update Tracker</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --blue: #38bdf8;
-      --purple: #c084fc;
-      --green: #34d399;
-      --red: #f87171;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 24px;
-      line-height: 1.5;
-    }
-    .container { max-width: 1100px; margin: 0 auto; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    h1 { font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
-    .badge-live {
-      font-size: 0.72rem;
-      background: rgba(52, 211, 153, 0.15);
-      color: var(--green);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .subtitle { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
-    button {
-      background: var(--accent);
-      color: #0f172a;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.85rem;
-      transition: opacity 0.2s;
-    }
-    button:hover { opacity: 0.9; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-    .kpi-label { color: var(--muted); font-size: 0.8rem; }
-    .kpi-val { font-size: 1.6rem; font-weight: 700; margin-top: 6px; }
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .tabs { display: flex; gap: 8px; }
-    .tab-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-    input[type="text"] {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      min-width: 240px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--card);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-    th { background: rgba(15, 23, 42, 0.6); color: var(--muted); font-weight: 600; }
-    tr:last-child td { border-bottom: none; }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .cat {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-    .cat-Update { background: rgba(56, 189, 248, 0.15); color: var(--blue); }
-    .cat-Balance { background: rgba(192, 132, 252, 0.15); color: var(--purple); }
-    .cat-General { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
-    .status-OK { color: var(--green); font-weight: 700; }
-    .status-ERR { color: var(--red); font-weight: 700; }
-    .empty { text-align: center; padding: 32px; color: var(--muted); }
-  </style>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ───────── 석고 벽 테마 ───────── */
+  :root{
+    --wall:#ecebe6; --wall2:#e4e2dc; --seam:rgba(80,70,55,.07);
+    --ink:#2b2823; --ink2:#6f695f; --ink3:#a39d92;
+    --good:#1f9d63; --bad:#c94a4a; --gold:#8a6d33;
+    --serif:"Noto Serif KR","Cormorant Garamond",serif;
+    --caps:"Cormorant Garamond","Noto Serif KR",serif;
+    --hdr:56px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--wall);color:var(--ink)}
+  body{font:14px/1.6 var(--serif);
+    background:
+      radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%),
+      var(--wall)}
+  a{color:inherit}
+
+  /* 상단 바: 작은 대문자 · 얇은 글씨 */
+  header{position:fixed;inset:0 0 auto 0;height:var(--hdr);z-index:20;display:flex;align-items:center;gap:18px;
+    padding:0 28px;background:linear-gradient(var(--wall) 70%,rgba(236,235,230,0))}
+  .brand{font-family:var(--caps);letter-spacing:.32em;font-size:12px;color:var(--ink2);text-transform:uppercase;white-space:nowrap}
+  .brand b{font-weight:600;color:var(--ink)}
+  .meta{font-size:11px;letter-spacing:.08em;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spacer{flex:1}
+  header select,header input[type=search]{font:12px var(--serif);color:var(--ink2);background:transparent;border:0;
+    border-bottom:1px solid rgba(80,70,55,.25);padding:4px 2px;outline:none}
+  header input[type=search]{width:190px}
+  header input[type=search]::placeholder{color:var(--ink3)}
+  .nav a{font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink2);margin-left:16px}
+  .nav a:hover{color:var(--ink)}
+  .opts{display:flex;align-items:center;gap:14px;font-size:11px;color:var(--ink3);white-space:nowrap}
+  .opts .g{color:var(--good)} .opts .r{color:var(--bad)}
+  .opts label{display:flex;gap:5px;align-items:center;cursor:pointer;color:var(--ink2)}
+
+  /* ───────── 벽 (뿌리직업 부조) : 한 줄 5개, 한 화면 2줄 ───────── */
+  .wall{display:grid;grid-template-columns:repeat(5,1fr);padding-top:var(--hdr)}
+  .tile{height:calc((100vh - var(--hdr)) / 2);min-height:260px;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:18px;border:0;background:none;cursor:pointer;font:inherit;color:inherit;position:relative;
+    box-shadow:inset -1px 0 0 var(--seam),inset 0 -1px 0 var(--seam);transition:background .4s}
+  .tile:hover{background:rgba(255,255,255,.35)}
+  .tile.blank{cursor:default} .tile.blank:hover{background:none}
+  .tile .relief{width:min(46%,170px);aspect-ratio:1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .tile:hover .relief{transform:translateY(-3px) scale(1.03)}
+  .tile .cap{text-align:center;line-height:1.5}
+  .tile .cap b{display:block;font-weight:500;font-size:15px;letter-spacing:.12em;color:var(--ink)}
+  .tile .cap small{font-family:var(--caps);font-size:11px;letter-spacing:.2em;color:var(--ink3)}
+  .tile.quiet .relief{opacity:.55} .tile.quiet .cap b{color:var(--ink2)}
+  .tile.dim{opacity:.18;pointer-events:none}
+
+  /* 부조 효과: 아이콘 모양으로 석고를 깎아낸 듯 (빛은 왼쪽 위) */
+  .relief{position:relative;
+    filter:drop-shadow(-1px -1px 0 rgba(255,255,255,.95)) drop-shadow(2px 3px 2px rgba(70,58,40,.22))
+           drop-shadow(10px 16px 22px rgba(70,58,40,.13))}
+  .relief i{position:absolute;inset:0;display:block;
+    background:linear-gradient(145deg,#fdfcf9 0%,#f1efe9 45%,#d9d4ca 100%);
+    -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+  .relief.txt{display:flex;align-items:center;justify-content:center;font-size:42px;color:#d9d4ca;
+    text-shadow:-1px -1px 0 #fff,2px 3px 4px rgba(70,58,40,.25)}
+
+  /* ───────── 상세: 왼쪽 큰 부조, 오른쪽 기록 패널 ───────── */
+  .stage{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:1fr minmax(380px,40%);
+    background:var(--wall);opacity:0;pointer-events:none;transition:opacity .45s}
+  .stage.on{opacity:1;pointer-events:auto}
+  .stage .left{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:40px;
+    background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%)}
+  .stage .hero{width:min(52vh,40vw);aspect-ratio:1;transition:opacity .35s}
+  .stage .hero.fade{opacity:0}
+  .thumbs{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
+  .thumb{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;
+    font:inherit;color:var(--ink3);padding:0}
+  .thumb .relief{width:58px;height:58px}
+  .thumb small{font-size:11px;letter-spacing:.08em;border-bottom:1px solid transparent;padding-bottom:2px}
+  .thumb.on small{color:var(--ink);border-color:var(--ink2)}
+  .thumb.none .relief{opacity:.45}
+  .stage .right{overflow-y:auto;padding:28px 40px 60px;border-left:1px solid var(--seam);background:rgba(255,255,255,.22)}
+  .rtop{display:flex;justify-content:space-between;align-items:center;font-family:var(--caps);font-size:11px;
+    letter-spacing:.28em;color:var(--ink3);text-transform:uppercase;margin-bottom:34px}
+  .close{border:0;background:none;font-size:20px;line-height:1;color:var(--ink2);cursor:pointer}
+  .orn{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--caps);font-size:11px;
+    letter-spacing:.3em;color:var(--ink3);text-transform:uppercase;margin:0 0 14px}
+  .orn::before,.orn::after{content:"";width:44px;height:1px;background:rgba(80,70,55,.25)}
+  .jname{text-align:center;font-size:34px;font-weight:500;letter-spacing:.14em;margin:0}
+  .jsub{text-align:center;font-family:var(--caps);font-size:12px;letter-spacing:.2em;color:var(--ink3);margin:6px 0 34px}
+  .none-msg{text-align:center;color:var(--ink3);font-size:13px;padding:30px 0}
+
+  /* ───────── 패치 한 줄 (형식은 그대로, 밝은 벽 색에 맞춘 색만 지정) ───────── */
+  .items{padding:0}
+  .row{border-top:1px solid rgba(80,70,55,.12)}
+  .row:first-child{border-top:0}
+  .row>summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:12px 2px;cursor:pointer;list-style:none}
+  .row>summary::-webkit-details-marker{display:none}
+  .row>summary:hover{background:rgba(255,255,255,.35)}
+  .row .who{min-width:0;flex:0 1 auto;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+  .row .sk{font-weight:600;font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+  .row .tg{font-size:11px;padding:1px 8px;border-radius:2px;background:rgba(138,109,51,.07);color:var(--gold);
+    border:1px solid rgba(138,109,51,.35);overflow:hidden;text-overflow:ellipsis}
+  .row .kind{font-size:12px;color:var(--ink3);white-space:nowrap}
+  .row .chips{display:flex;flex-wrap:wrap;gap:6px 14px;flex-basis:100%}
+  .kv{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .kw{font-size:13px;color:var(--ink2)}
+  .c{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:2px 9px;border-radius:999px;
+    border:1px solid rgba(80,70,55,.2);background:rgba(255,255,255,.55);white-space:nowrap;color:var(--ink2)}
+  .c i{font-style:normal;font-size:11px;margin-left:2px}
+  .c s{color:var(--ink3);text-decoration:none}
+  .c .to{color:var(--ink3);margin:0 3px}
+  .c b{font-weight:700;color:var(--ink)}
+  .c .vb{margin-left:4px;font-size:12px;color:var(--ink2)}
+  .c.good{border-color:rgba(31,157,99,.45)} .c.good i{color:var(--good)}
+  .c.bad{border-color:rgba(201,74,74,.45)} .c.bad i{color:var(--bad)}
+  .c.neu{color:var(--ink3)}
+  .raw{margin:0 2px 12px;padding:10px 12px;font-size:12.5px;background:rgba(255,255,255,.5);border-left:2px solid rgba(80,70,55,.2)}
+  .raw div{margin:2px 0} .raw b{display:inline-block;width:34px;color:var(--ink3);font-weight:500}
+  .raw mark{background:rgba(201,164,74,.25);color:var(--ink);padding:0 2px}
+  .raw .desc{color:var(--ink3);margin-bottom:4px}
+  .notes{margin-top:18px;font-size:12px;color:var(--ink3)}
+  .notes summary{cursor:pointer;letter-spacing:.06em}
+  .notes li{margin:4px 0} .notes ul{margin:6px 0 0;padding-left:18px}
+  .ico{display:none}   /* 줄 앞 작은 아이콘은 쓰지 않음 */
+  .empty{padding:calc(var(--hdr) + 80px) 0;text-align:center;color:var(--ink3)}
+
+  @media (max-width:900px){
+    header{flex-wrap:wrap;height:auto;padding:10px 16px;gap:8px 14px}
+    :root{--hdr:96px}
+    .meta,.opts .lg{display:none}
+    .wall{grid-template-columns:repeat(3,1fr)}
+    .tile{height:auto;aspect-ratio:1/1.15;min-height:0}
+    .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .stage .left{padding:56px 16px 18px;gap:16px}
+    .stage .hero{width:38vw}
+    .stage .right{padding:20px 18px 50px;border-left:0;border-top:1px solid var(--seam)}
+    .jname{font-size:26px}
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Lost Ark KR Update Tracker <span class="badge-live">GAS + RSS Live</span></h1>
-        <p class="subtitle">공식 홈페이지 업데이트 색인 자동 수집 · 중복 제거 · 시간순 정렬 파이프라인</p>
-      </div>
-      <button id="syncBtn" onclick="triggerSync()">▶ Run syncLostArkKR()</button>
-    </header>
+<header>
+  <div class="brand"><b>Lost Ark</b> · 밸런스 패치</div>
+  <span class="meta" id="meta"></span><span class="meta" title="화면 코드 버전">· 화면 v1128-1710</span>
+  <span class="spacer"></span>
+  <select id="patchSel" aria-label="패치 선택"></select>
+  <input type="search" id="q" placeholder="직업·약어·스킬 (예: 홀나)">
+  <span class="opts"><span class="lg"><span class="g">▲ 상향</span> <span class="r">▼ 하향</span></span>
+    <label><input type="checkbox" id="onlyNum"> 수치 변경만</label></span>
+  <span class="nav"><a id="src" href="#" target="_blank" rel="noopener">공지 원문</a><a id="rss" href="#" target="_blank">RSS</a></span>
+</header>
+<main class="wall" id="main"></main>
 
-    <section class="kpi-grid">
-      <div class="card">
-        <div class="kpi-label">Total Updates</div>
-        <div class="kpi-val" id="kpiTotal">-</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Update / Patch</div>
-        <div class="kpi-val" style="color: var(--blue);" id="kpiUpdate">-</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Balance / Class</div>
-        <div class="kpi-val" style="color: var(--purple);" id="kpiBalance">-</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Last Sync Status</div>
-        <div class="kpi-val" id="kpiStatus">-</div>
-      </div>
-    </section>
-
-    <div class="controls">
-      <div class="tabs">
-        <button class="tab-btn active" onclick="setCategory('ALL', this)">All</button>
-        <button class="tab-btn" onclick="setCategory('Update', this)">Update</button>
-        <button class="tab-btn" onclick="setCategory('Balance', this)">Balance</button>
-        <button class="tab-btn" onclick="setCategory('General', this)">General</button>
-      </div>
-      <input type="text" id="searchInput" placeholder="제목 키워드 검색..." oninput="renderTable()" />
-    </div>
-
-    <table>
-      <thead>
-        <tr>
-          <th style="width: 150px;">Published At</th>
-          <th style="width: 110px;">Category</th>
-          <th>Title</th>
-          <th style="width: 90px;">Link</th>
-        </tr>
-      </thead>
-      <tbody id="noticeBody">
-        <tr><td colspan="4" class="empty">Google Sheets에서 데이터를 불러오는 중...</td></tr>
-      </tbody>
-    </table>
-
-    <h2 style="font-size: 1.05rem; margin-bottom: 12px;">Execution Logs (Recent 20)</h2>
-    <table>
-      <thead>
-        <tr>
-          <th style="width: 170px;">Executed At</th>
-          <th style="width: 90px;">Status</th>
-          <th style="width: 110px;">Added</th>
-          <th style="width: 120px;">Duration</th>
-          <th>Error Message</th>
-        </tr>
-      </thead>
-      <tbody id="logBody">
-        <tr><td colspan="5" class="empty">로그 로딩 중...</td></tr>
-      </tbody>
-    </table>
+<section class="stage" id="stage" aria-hidden="true">
+  <div class="left">
+    <div class="hero relief" id="hero"><i></i></div>
+    <div class="thumbs" id="thumbs"></div>
   </div>
+  <div class="right" id="panel"></div>
+</section>
 
-  <script>
-    let allNotices = [];
-    let currentCategory = 'ALL';
+<script>
+const DATA = <?!= dataJson ?>;
+const NUM_ONE = '[+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?';
+const NUM_RE_SRC = NUM_ONE + '(?:\\s*/\\s*' + NUM_ONE + ')*';
+const state = { group: '전체', q: '', onlyNum: false };
 
-    window.onload = loadData;
+// 직업 약어 — 자주 쓰는 줄임말을 여기에 추가하면 검색에 바로 반영됩니다.
+const JOB_ALIASES = {
+  '버서커': ['버서', '벗서'],            '디스트로이어': ['디트', '디스트'],
+  '워로드': ['워로', '워붕'],            '홀리나이트': ['홀나', '홀리'],
+  '슬레이어': ['슬레', '슬레이'],         '발키리': ['발키'],
+  '가디언나이트': ['가나', '가디언'],
+  '배틀마스터': ['배마', '배틀'],         '인파이터': ['인파'],
+  '기공사': ['기공'],                    '창술사': ['창술'],
+  '스트라이커': ['스커', '스트'],         '브레이커': ['브커', '브레'],
+  '데빌헌터': ['데헌', '데빌'],          '블래스터': ['블래', '블스'],
+  '호크아이': ['호크', '호아'],          '스카우터': ['스카'],
+  '건슬링어': ['건슬', '건슬링'],
+  '바드': ['바드'],                      '서머너': ['서머', '섬너'],
+  '아르카나': ['알카', '아르카'],         '소서리스': ['소서'],
+  '블레이드': ['블레', '블블'],           '데모닉': ['데모'],
+  '리퍼': ['리퍼'],                      '소울이터': ['소울', '소이'],
+  '도화가': ['도화'],                    '기상술사': ['기상'],
+  '환수사': ['환수'],                    '차원술사': ['차원', '차술'],
+};
+const norm = s => String(s || '').replace(/\s+/g, '').toLowerCase();
 
-    function loadData() {
-      google.script.run
-        .withSuccessHandler(data => {
-          allNotices = data.notices || [];
-          renderKPI(data);
-          renderTable();
-          renderLogs(data.logs || []);
-        })
-        .withFailureHandler(err => {
-          document.getElementById('noticeBody').innerHTML =
-            `<tr><td colspan="4" class="empty">데이터 로드 실패: ${err.message}</td></tr>`;
-        })
-        .getDashboardData();
+/** 검색어가 직업 이름(일부) 또는 약어와 맞으면 true */
+function jobMatches(job, q) {
+  if (!q) return true;
+  if (norm(job).includes(q)) return true;
+  return (JOB_ALIASES[job] || []).some(a => norm(a).startsWith(q) || q.startsWith(norm(a)));
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function icon(url, name, cls) {
+  const fb = esc((name || '?').replace(/\s/g, '').slice(0, 2));
+  if (!url) return `<div class="ico ${cls} fb" aria-hidden="true">${fb}</div>`;
+  return `<img class="ico ${cls}" src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer"
+    onerror="this.outerHTML='<div class=&quot;ico ${cls} fb&quot;>${fb}</div>'">`;
+}
+
+/** 원문에서 바뀐 숫자에 형광 표시 */
+function mark(text, idxSet) {
+  const re = new RegExp(NUM_RE_SRC, 'g'); let out = '', last = 0, i = 0, m;
+  while ((m = re.exec(text))) {
+    out += esc(text.slice(last, m.index));
+    out += idxSet.has(i) ? `<mark>${esc(m[0])}</mark>` : esc(m[0]);
+    last = re.lastIndex; i++;
+  }
+  return out + esc(text.slice(last));
+}
+
+// 변경점 이름 / 버프·너프 판정
+const STAT_WORDS = /(재사용 대기\s?시간|마나 소모량|치명타 적중률|치명타 피해|진화형 피해|추가 피해|주는 피해|받는 피해|피해량|공격력|공격 속도|이동 속도|지속\s?시간|무력화|아이덴티티 게이지|게이지 획득량|보호막|회복량|방어력|범위|시전 시간|차지 시간)/;
+const INVERSE = /재사용|대기\s?시간|소모|시전 시간|차지 시간|받는 피해/;
+
+function kindOf(it) {
+  const t = it.desc || '';
+  if (/트라이포드로 변경/.test(t)) return '트라이포드 교체';
+  if (/트라이포드/.test(t)) return '트라이포드';
+  if (/패시브/.test(t)) return '아크 패시브';
+  if (it.category === '아크 그리드' || /코어|\dP 효과/i.test(t)) return '아크 그리드';
+  if (/재사용 대기/.test(t)) return '재사용 대기시간';
+  if (/마나 소모/.test(t)) return '마나 소모량';
+  if (/추가되|추가하/.test(t)) return '효과 추가';
+  if (/삭제|제거/.test(t)) return '효과 삭제';
+  return (it.diffs || []).length ? '수치 조정' : '효과 변경';
+}
+
+// ── 키워드 요약: 긴 문장을 '키워드 + 수치 비교'로 줄인다
+const KW_UNIT_RE = /^\s?(%p|%|초|m|미터|회|개|스택|중첩|배|레벨|칸|명)/;
+const KW_KEEP = new Set(['주는', '받는', '모든', '최대', '최소', '코어', '추가', '기본', '다음']);
+const KW_STOP = new Set(['있는', '동안', '내에', '경우', '및', '따라', '등', '더', '또한', '해당', '각각', '수', '것', '그', '이', '해', '시킨다',
+  '하며', '하고', '되며', '되고', '된다', '한다', '있다', '증가한다', '감소한다', '증가하며', '감소하며', '증가하고', '감소하고', '추가로']);
+const KW_JOSA = ['에게서', '으로써', '에서는', '으로', '에게', '에서', '까지', '부터', '에는', '이며', '이고', '하며', '하고', '되어', '되며',
+  '되는', '하는', '시키는', '된', '한', '의', '이', '가', '을', '를', '은', '는', '에', '로', '와', '과', '도', '만'];
+const KW_VERB_END = /(겨|고|며|여|어|아|서|면|니|게|져|워)$/;
+
+/** "여우비가 활성화되어 있는 동안 기상 스킬의 피해량이" → "여우비 활성화 기상 스킬 피해량" */
+function keywordize(text, maxTokens = 6) {
+  const out = [];
+  String(text || '').replace(/['‘’"“”]/g, ' ').replace(/[(),.:：]/g, ' ').split(/\s+/).forEach(raw => {
+    let t = raw.trim();
+    if (!t || /^\d/.test(t)) return;
+    if (KW_KEEP.has(t)) { out.push(t); return; }
+    if (KW_STOP.has(t) || KW_JOSA.includes(t)) return;   // 혼자 남은 조사(을/를/의…) 제거
+    for (const j of KW_JOSA) {
+      if (t.length - j.length >= 2 && t.endsWith(j)) { t = t.slice(0, -j.length); break; }
     }
+    if (KW_STOP.has(t)) return;
+    if (t.length >= 2 && KW_VERB_END.test(t) && !KW_KEEP.has(t)) return;
+    out.push(t);
+  });
+  return out.slice(-maxTokens).join(' ');
+}
 
-    function triggerSync() {
-      const btn = document.getElementById('syncBtn');
-      btn.disabled = true;
-      btn.textContent = '수집 및 정렬 실행 중...';
+/** 숫자 뒤 동사: 증가 / 감소 / 동안 … */
+function verbAfter(text) {
+  const t = String(text || '').slice(0, 24);
+  if (/^\s*(간|동안)/.test(t)) return '동안';
+  const m = t.match(/(증가|감소|회복|획득|생성|부여|초과|미만|이상|이하)/);
+  return m ? m[1] : '';
+}
 
-      google.script.run
-        .withSuccessHandler(() => {
-          btn.disabled = false;
-          btn.textContent = '▶ Run syncLostArkKR()';
-          loadData();
-        })
-        .withFailureHandler(err => {
-          alert('실행 오류: ' + err.message);
-          btn.disabled = false;
-          btn.textContent = '▶ Run syncLostArkKR()';
-        })
-        .syncLostArkKR();
-    }
+function numToks(s) {
+  const re = new RegExp(NUM_RE_SRC, 'g'), out = []; let m;
+  while ((m = re.exec(s))) {
+    const unit = (s.slice(re.lastIndex).match(KW_UNIT_RE) || ['', ''])[1];
+    out.push({ raw: m[0].replace(/\s+/g, '') + unit, index: m.index, end: re.lastIndex + unit.length });
+  }
+  return out;
+}
 
-    function setCategory(cat, el) {
-      currentCategory = cat;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      renderTable();
-    }
+/** 바뀐 숫자마다 { kw, from, to, verb } */
+function summarize(after, diffs) {
+  const T = numToks(after);
+  let prevKw = '';
+  return (diffs || []).map(d => {
+    const tk = T[d.i]; if (!tk) return { kw: d.label || '', from: d.from, to: d.to, verb: '' };
+    const sentStart = Math.max(after.lastIndexOf('. ', tk.index), after.lastIndexOf(', ', tk.index), -1) + 1;
+    const segStart = Math.max(d.i > 0 ? T[d.i - 1].end : 0, sentStart);
+    let kw = keywordize(after.slice(segStart, tk.index));
+    if (!kw || kw === '최대' || kw === '씩 최대') kw = (prevKw ? prevKw + ' ' : '') + (/최대/.test(after.slice(segStart, tk.index)) ? '최대' : '');
+    prevKw = kw.replace(/\s*최대$/, '');
+    return { kw: kw.trim() || d.label || '', from: d.from, to: d.to, verb: verbAfter(after.slice(tk.end)) };
+  });
+}
 
-    function renderKPI(data) {
-      document.getElementById('kpiTotal').textContent = allNotices.length;
-      document.getElementById('kpiUpdate').textContent = allNotices.filter(n => n.category === 'Update').length;
-      document.getElementById('kpiBalance').textContent = allNotices.filter(n => n.category === 'Balance').length;
-      const lastLog = (data.logs && data.logs[0]) ? data.logs[0].status : '-';
-      const statusEl = document.getElementById('kpiStatus');
-      statusEl.textContent = lastLog;
-      statusEl.className = 'kpi-val ' + (lastLog === 'OK' ? 'status-OK' : lastLog === 'ERR' ? 'status-ERR' : '');
-    }
+/** 한 변경에서 보여줄 요약들: [{kw, from, to, verb, cls}] */
+function summariesOf(it) {
+  const res = summariesRaw(it);
+  if (it.type !== 'change' || !(it.diffs || []).length) return res;   // 설명 문장에는 특수 규칙 적용 안 함
+  if (isBuffZone(it)) return res.map(buffZoneSummary);
+  return isBrand(it) ? res.map(brandSummary) : res;
+}
+// ── 범위 공격력 버프(도화지·음파 진동 등): "버프 시전자의 기본 공격력 N%만큼 더해진다" → "범위 내 공증"
+function isBuffZone(it) { return /버프 시전자의 기본 공격력/.test(it.after || ''); }
+function buffZoneSummary(x) {
+  return /초$/.test(x.to || '') ? { ...x, kw: '범위 내 공증', verb: '' } : x;
+}
+function summariesRaw(it) {
+  const diffs = it.diffs || [];
+  if (diffs.length) {
+    return summarize(it.after || '', diffs).map((x, k) => cdMana({ ...x, cls: diffs[k].good ? 'good' : 'bad',
+      kw: x.kw || diffs[k].label || '', up: diffs[k].up }));
+  }
+  // 문장형 변경 ("마나 소모량이 9.9% 감소하였습니다.") → 키워드 + 수치 + 증가/감소
+  const t = it.desc || '', T = numToks(t), out = [];
+  T.forEach((tk, k) => {
+    const verb = verbAfter(t.slice(tk.end));
+    if (!/증가|감소/.test(verb)) return;
+    const kwd = keywordize(t.slice(k > 0 ? T[k - 1].end : 0, tk.index));
+    if (!STAT_WORDS.test(kwd)) return;
+    const up = verb === '증가', inv = INVERSE.test(kwd);
+    out.push({ kw: kwd, from: '', to: tk.raw, verb, cls: (inv ? !up : up) ? 'good' : 'bad' });
+  });
+  return out.map(cdMana);
+}
 
-    function renderTable() {
-      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = allNotices.filter(n => {
-        const matchCat = currentCategory === 'ALL' || n.category === currentCategory;
-        const matchKw = !keyword || n.title.toLowerCase().includes(keyword);
-        return matchCat && matchKw;
-      });
+// ── 낙인(시너지) 스킬: 아래 스킬·트라이포드의 '초' 단위 변경은 "낙인 지속시간 증가/감소"로 표시
+//    스킬명 또는 트라이포드/패시브 이름이 목록과 같으면 적용됩니다. 필요하면 여기에 추가하세요.
+const BRAND_SKILLS = {
+  '홀리나이트': ['빛의 충격', '정의의 검', '신성 폭발', '신의 율법', '빛의 흔적', '아크 그리드'],
+  '발키리': ['진리의 선고', '진리의 륜', '빛의 해방'],
+  '바드': ['사운드 쇼크', '스티그마', '음표 뭉치', '빛의 광시곡', '소나티네', '율동의 하프', '낙인의 세레나데'],
+  '도화가': ['먹물 낙인', '낙인 강화'],
+};
+function isBrand(it) {
+  const list = BRAND_SKILLS[it.job] || [];
+  return [it.skill, it.target, it.category].some(n => n && list.includes(String(n).trim()));
+}
+function brandSummary(x) {
+  const sec = /초$/.test(x.to || '') && (!x.from || /초$/.test(x.from));
+  if (!sec) return x;
+  let up = x.up;
+  if (up === undefined) up = x.verb === '증가';
+  return { ...x, kw: `낙인 지속시간 ${up ? '증가' : '감소'}`, verb: '' };   // '동안' 제거
+}
 
-      const tbody = document.getElementById('noticeBody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="empty">표시할 업데이트 내역이 없습니다.</td></tr>';
-        return;
-      }
+/** 재사용 대기시간·마나 소모량·주는 피해·주는 치명타 피해·받는 피해·치명타 적중률·피해량·스킬 지속시간은
+ *  "치명타 적중률 증가"처럼 증가/감소를 이름 바로 뒤에 붙인다 (공지 문장의 증가/감소 우선, 없으면 수치 방향) */
+const CD_MANA = /(재사용 대기\s?시간|마나 소모량|주는 치명타 피해|주는 피해|받는 피해|치명타 적중률|피해량|스킬 지속\s?시간)(\s*최대)?$/;
+function cdMana(x) {
+  const kw = (x.kw || '').replace(/\s+/g, ' ').trim();
+  // 피해량 관련(주는 피해·치명타 피해·받는 피해·피해량 등)과 치명타 적중률: 공지에 '증가'라고 적혀 있어도 수치가 줄었으면 '감소'
+  if (/피해|치명타 적중률/.test(kw) && x.from && x.up !== undefined) x = { ...x, verb: x.up ? '증가' : '감소' };
+  if (!CD_MANA.test(kw)) return x;
+  const verb = /증가|감소/.test(x.verb) ? x.verb : (x.up === undefined ? x.verb : (x.up ? '증가' : '감소'));
+  return { ...x, kw: verb ? `${kw} ${verb}` : kw, verb: '' };
+}
 
-      tbody.innerHTML = filtered.map(n => `
-        <tr>
-          <td style="color: var(--muted);">${escapeHtml(n.published_at)}</td>
-          <td><span class="cat cat-${escapeHtml(n.category)}">${escapeHtml(n.category)}</span></td>
-          <td>${escapeHtml(n.title)}</td>
-          <td><a href="${escapeHtml(n.url)}" target="_blank" rel="noopener">원문 ↗</a></td>
-        </tr>
-      `).join('');
-    }
+function itemHtml(it) {
+  const idx = new Set((it.diffs || []).map(d => d.i));
+  const name = it.skill || it.target || it.category || kindOf(it);
+  const sums = summariesOf(it);
+  const body = sums.length
+    ? sums.map(x => `<span class="kv">${x.kw ? `<span class="kw">${esc(x.kw)}</span>` : ''}<span class="c ${x.cls}">${
+        x.from ? `<s>${esc(x.from)}</s><span class="to">→</span>` : ''}<b>${esc(x.to)}</b>${x.verb ? `<span class="vb">${esc(x.verb)}</span>` : ''}<i>${x.cls === 'good' ? '▲' : '▼'}</i></span></span>`).join('')
+    : (kindOf(it) === '효과 변경' || kindOf(it) === name ? `<span class="c neu">문구 변경</span>` : '');
+  const raw = it.type === 'change'
+    ? `${it.desc ? `<div class="desc">${esc(it.desc)}</div>` : ''}<div><b>기존</b>${mark(it.before, idx)}</div><div><b>변경</b>${mark(it.after, idx)}</div>`
+    : `<div class="desc">${esc(it.desc)}</div>`;
+  return `<details class="row"><summary>
+      <span class="who"><span class="sk">${esc(name)}</span>${it.target && it.target !== it.skill && it.skill ? `<span class="tg">${esc(it.target)}</span>` : ''}</span>
+      ${kindOf(it) !== name ? `<span class="kind">${esc(kindOf(it))}</span>` : ''}
+      <span class="chips">${body}</span>
+    </summary><div class="raw">${raw}</div></details>`;
+}
 
-    function renderLogs(logs) {
-      const tbody = document.getElementById('logBody');
-      if (logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="empty">실행 로그가 없습니다.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = logs.map(l => `
-        <tr>
-          <td style="color: var(--muted);">${escapeHtml(l.executed_at)}</td>
-          <td class="status-${escapeHtml(l.status)}">${escapeHtml(l.status)}</td>
-          <td>+${l.added_count}건</td>
-          <td>${l.duration_ms} ms</td>
-          <td style="color: var(--muted);">${escapeHtml(l.error_message)}</td>
-        </tr>
-      `).join('');
-    }
+// ── 뿌리직업 묶음 (표시용). 신규 직업은 여기에 추가하세요.
+const ROOT_GROUPS = [
+  ['데런', ['리퍼', '블레이드', '소울이터', '데모닉']],
+  ['슈샤이어(남)', ['디스트로이어', '워로드', '홀리나이트', '버서커']],
+  ['슈샤이어(여)', ['슬레이어', '발키리']],
+  ['실린', ['소서리스', '서머너', '바드', '아르카나']],
+  ['아르데타인(남)', ['데빌헌터', '블래스터', '스카우터', '호크아이']],
+  ['아르데타인(여)', ['건슬링어']],
+  ['애니츠(남)', ['스트라이커', '브레이커']],
+  ['애니츠(여)', ['배틀마스터', '인파이터', '기공사', '창술사']],
+  ['요즈(여)', ['기상술사', '환수사', '도화가']],
+  ['요즈(남)', ['차원술사']],
+  ['가디언나이트', ['가디언나이트']],
+];
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-  </script>
+// 서버 데이터 → 뿌리직업 11개 (이번 패치에 변경이 없는 직업도 벽에는 모두 표시)
+let ROOTS = [];
+function buildRoots() {
+  const found = {};
+  (DATA.groups || []).forEach(g => g.jobs.forEach(j => {
+    j.items.forEach(it => { it.job = j.name; });   // 낙인 규칙 등에서 쓰는 직업 이름
+    found[j.name] = j;
+  }));
+  const icons = DATA.jobIcons || {};
+  const used = new Set();
+  ROOTS = ROOT_GROUPS.map(([name, list]) => ({
+    name,
+    icon: (DATA.rootIcons || {})[name] || icons[list[0]] || '',
+    jobs: list.map(n => { used.add(n); return found[n] || { name: n, icon: icons[n] || '', items: [] }; }),
+  }));
+  const rest = Object.keys(found).filter(n => !used.has(n)).map(n => found[n]);
+  if (rest.length) ROOTS.push({ name: '기타', icon: '', jobs: rest });
+  ROOTS.forEach(r => r.jobs.forEach(j => { if (!j.icon) j.icon = icons[j.name] || ''; }));
+}
+
+// 한 직업에서 보여줄 줄 (기존 규칙 그대로)
+function rowsOf(j) {
+  const q = norm(state.q);
+  const jobHit = jobMatches(j.name, q);
+  const match = it => jobHit || norm([it.skill, it.target, it.desc].join(' ')).includes(q);
+  const rows = j.items.filter(it => match(it) && (it.type === 'change' || (it.type === 'note' && (it.skill || it.target))))
+    .filter(it => !state.onlyNum || summariesOf(it).length);
+  const extra = state.onlyNum ? [] : j.items.filter(it => match(it) && it.type !== 'change' && (it.type === 'comment' || !(it.skill || it.target)));
+  return { rows, extra };
+}
+
+function reliefHtml(src, label, cls) {
+  return src ? `<div class="relief ${cls || ''}" style="--m:url('${src}')"><i></i></div>`
+             : `<div class="relief txt ${cls || ''}">${esc((label || '?').slice(0, 1))}</div>`;
+}
+
+// ───────── 벽 ─────────
+function renderWall() {
+  const q = norm(state.q);
+  let html = ROOTS.map((r, k) => {
+    const total = r.jobs.reduce((n, j) => n + rowsOf(j).rows.length, 0);
+    const hit = !q || r.jobs.some(j => rowsOf(j).rows.length || jobMatches(j.name, q)) || norm(r.name).includes(q);
+    return `<button class="tile ${total ? '' : 'quiet'} ${hit ? '' : 'dim'}" data-k="${k}">
+      ${reliefHtml(r.icon, r.name)}
+      <span class="cap"><b>${esc(r.name)}</b><small>${total ? `변경 ${total}` : '변경 없음'}</small></span>
+    </button>`;
+  }).join('');
+  const pad = (5 - ROOTS.length % 5) % 5;            // 마지막 줄을 빈 석고 칸으로 채움
+  html += '<div class="tile blank"></div>'.repeat(pad);
+  $('#main').innerHTML = DATA.current ? html
+    : `<div class="empty">아직 수집된 업데이트가 없습니다. 편집기에서 setup()을 실행해 주세요.</div>`;
+  document.querySelectorAll('.tile[data-k]').forEach(b => b.onclick = () => openRoot(+b.dataset.k));
+}
+
+// ───────── 상세 ─────────
+const view = { root: -1, job: '' };
+const hdCache = {};
+function openRoot(k) {
+  const r = ROOTS[k];
+  view.root = k;
+  const first = r.jobs.find(j => rowsOf(j).rows.length) || r.jobs[0];
+  view.job = first.name;
+  $('#stage').classList.add('on');
+  $('#stage').setAttribute('aria-hidden', 'false');
+  renderStage();
+}
+function closeStage() {
+  $('#stage').classList.remove('on');
+  $('#stage').setAttribute('aria-hidden', 'true');
+  view.root = -1;
+}
+function setHero(j) {
+  const hero = $('#hero');
+  const apply = src => { hero.outerHTML = `<div class="hero ${src ? 'relief' : 'relief txt'}" id="hero" ${src ? `style="--m:url('${src}')"` : ''}>${src ? '<i></i>' : esc(j.name.slice(0, 1))}</div>`; };
+  apply(hdCache[j.name] || j.icon);
+  if (!hdCache[j.name] && window.google && google.script && google.script.run) {
+    google.script.run.withSuccessHandler(src => {
+      if (!src) return;
+      hdCache[j.name] = src;
+      if (view.job === j.name) apply(src);          // 고해상도로 교체
+    }).getJobIconHD(j.name);
+  }
+}
+function renderStage() {
+  const r = ROOTS[view.root]; if (!r) return;
+  const j = r.jobs.find(x => x.name === view.job) || r.jobs[0];
+  setHero(j);
+  $('#thumbs').innerHTML = r.jobs.length > 1 ? r.jobs.map(x =>
+    `<button class="thumb ${x.name === j.name ? 'on' : ''} ${rowsOf(x).rows.length ? '' : 'none'}" data-j="${esc(x.name)}">
+       ${reliefHtml(x.icon, x.name)}<small>${esc(x.name)}</small></button>`).join('') : '';
+  document.querySelectorAll('.thumb').forEach(b => b.onclick = () => { view.job = b.dataset.j; renderStage(); });
+
+  const { rows, extra } = rowsOf(j);
+  const cur = DATA.current || {};
+  $('#panel').innerHTML = `
+    <div class="rtop"><span>${esc(cur.date || '')}</span><button class="close" id="close" aria-label="닫기">✕</button></div>
+    <div class="orn">${esc(r.name)}</div>
+    <h2 class="jname">${esc(j.name)}</h2>
+    <div class="jsub">${rows.length ? `변경 ${rows.length}건` : '이번 패치 변경 없음'}</div>
+    ${rows.length ? `<div class="orn">패치 내역</div><div class="items">${rows.map(itemHtml).join('')}</div>` : '<div class="none-msg">이번 업데이트에서 바뀐 수치가 없습니다.</div>'}
+    ${extra.length ? `<div class="notes"><details><summary>안내 문구 ${extra.length}개</summary><ul>${extra.map(n => `<li>${esc(n.desc)}</li>`).join('')}</ul></details></div>` : ''}`;
+  $('#close').onclick = closeStage;
+  $('#panel').scrollTop = 0;
+}
+
+function render() {
+  renderWall();
+  if (view.root >= 0) renderStage();
+}
+
+function init() {
+  buildRoots();
+  const cur = DATA.current;
+  $('#meta').textContent = cur ? `${cur.date} · ${cur.title}` : '';
+  $('#src').href = cur ? cur.url : '#';
+  $('#rss').href = (DATA.appUrl || '') + '?view=rss';
+  $('#patchSel').innerHTML = (DATA.patches || []).map(p =>
+    `<option value="${esc(p.id)}" ${cur && p.id === cur.id ? 'selected' : ''}>${esc(p.date)} (${p.count}건)</option>`).join('');
+  $('#patchSel').onchange = e => { window.top.location.href = DATA.appUrl + '?patch=' + e.target.value; };
+  $('#onlyNum').onchange = e => { state.onlyNum = e.target.checked; render(); };
+  $('#q').oninput = e => { state.q = e.target.value; render(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStage(); });
+  render();
+}
+init();
+</script>
 </body>
 </html>
