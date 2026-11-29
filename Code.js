@@ -21,6 +21,7 @@ const CONFIG = {
   SHEET_ICONS: '아이콘',
   RSS_ITEMS: 10,
   TRIGGER_HOUR: 10, // 10 → 10:00~11:00 사이 실행
+  BACKUP_HOURS: [13, 16], // 수요일 오후 백업 수집 (공지가 늦게 올라오는 주 대비) · 13시대, 16시대
 };
 
 // 직업군(클래스) → 직업. 신규 직업이 나오면 여기에 추가하세요. (없는 직업은 '기타'로 분류됩니다)
@@ -65,12 +66,18 @@ function installTrigger() {
   ScriptApp.getProjectTriggers()
     .filter(t => ['weeklyCollect', 'syncLostArkKR'].includes(t.getHandlerFunction()))
     .forEach(t => ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger('weeklyCollect')
-    .timeBased()
-    .onWeekDay(ScriptApp.WeekDay.WEDNESDAY)
-    .atHour(CONFIG.TRIGGER_HOUR)
-    .inTimezone('Asia/Seoul')
-    .create();
+  // 본 수집 + 오후 백업 수집. 같은 공지를 여러 번 읽어도 기존 행을 지우고 다시 쓰므로 중복되지 않음
+  [CONFIG.TRIGGER_HOUR].concat(CONFIG.BACKUP_HOURS || []).forEach(h => {
+    ScriptApp.newTrigger('weeklyCollect')
+      .timeBased()
+      .onWeekDay(ScriptApp.WeekDay.WEDNESDAY)
+      .atHour(h)
+      .inTimezone('Asia/Seoul')
+      .create();
+  });
+  Logger.log('설치된 수집 트리거: ' + ScriptApp.getProjectTriggers()
+    .filter(t => t.getHandlerFunction() === 'weeklyCollect').length + '개 (수요일 '
+    + [CONFIG.TRIGGER_HOUR].concat(CONFIG.BACKUP_HOURS || []).map(h => h + '시').join(', ') + ')');
 }
 
 // ───────────────────────── 수집 ─────────────────────────

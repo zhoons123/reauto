@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* ───────── 석고 벽 테마 ───────── */
   :root{
@@ -14,7 +14,7 @@
     --good:#1f9d63; --bad:#c94a4a; --gold:#8a6d33;
     --serif:"Noto Serif KR","Cormorant Garamond",serif;
     --caps:"Cormorant Garamond","Noto Serif KR",serif;
-    --hdr:56px;
+    --hdr:72px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--wall);color:var(--ink)}
@@ -24,23 +24,29 @@
       var(--wall)}
   a{color:inherit}
 
-  /* 상단 바: 작은 대문자 · 얇은 글씨 */
-  header{position:fixed;inset:0 0 auto 0;height:var(--hdr);z-index:20;display:flex;align-items:center;gap:18px;
-    padding:0 28px;background:linear-gradient(var(--wall) 70%,rgba(236,235,230,0))}
-  .brand{font-family:var(--caps);letter-spacing:.32em;font-size:12px;color:var(--ink2);text-transform:uppercase;white-space:nowrap}
-  .brand b{font-weight:600;color:var(--ink)}
-  .meta{font-size:11px;letter-spacing:.08em;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .spacer{flex:1}
-  header select,header input[type=search]{font:12px var(--serif);color:var(--ink2);background:transparent;border:0;
-    border-bottom:1px solid rgba(80,70,55,.25);padding:4px 2px;outline:none}
-  header input[type=search]{width:190px}
-  header input[type=search]::placeholder{color:var(--ink3)}
-  .nav a{font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;
-    color:var(--ink2);margin-left:16px}
-  .nav a:hover{color:var(--ink)}
-  .opts{display:flex;align-items:center;gap:14px;font-size:11px;color:var(--ink3);white-space:nowrap}
-  .opts .g{color:var(--good)} .opts .r{color:var(--bad)}
-  .opts label{display:flex;gap:5px;align-items:center;cursor:pointer;color:var(--ink2)}
+  /* 상단 바: 대리석 벽에 새긴 글씨 (halfthesky 배치) · 로고 | 검색 · 공지 원문 */
+  header{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;display:flex;justify-content:space-between;
+    align-items:center;column-gap:48px;width:min(960px,96vw);height:var(--hdr);padding:0 70px 4px;
+    background:linear-gradient(rgba(232,231,226,.96),rgba(232,231,226,.65) 60%,rgba(232,231,226,0));
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent);
+            mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent);user-select:none}
+  /* 새긴 글씨: 짙은 돌색 + 아래쪽 흰 빛 한 줄 */
+  .brand{font-family:var(--caps);font-size:19px;font-weight:600;letter-spacing:.24em;color:rgba(58,57,52,.85);
+    text-shadow:0 1px 0 rgba(255,255,255,.75);white-space:nowrap;line-height:1}
+  .brand i{font-style:normal;font-weight:400;color:rgba(58,57,52,.45);margin:0 .08em 0 -.04em}
+  .hgroup{display:inline-flex;align-items:center;gap:30px;flex:0 1 460px;min-width:0}
+  .hsearch{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;padding:5px 2px 6px;color:#66645c;
+    border-bottom:1px solid rgba(58,57,52,.28);box-shadow:0 1px 0 rgba(255,255,255,.8)}
+  .hsearch svg{width:15px;height:15px;flex:none;fill:currentColor;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+  header input[type=search]{flex:1 1 auto;min-width:0;font:500 14px var(--serif);letter-spacing:.06em;color:var(--ink);
+    background:transparent;border:0;outline:none;padding:0;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+  header input[type=search]::placeholder{color:#9a978d}
+  .hbtn{display:inline-flex;align-items:center;gap:7px;font-family:var(--serif);font-size:13px;font-weight:500;letter-spacing:.18em;
+    color:#66645c;text-decoration:none;text-shadow:0 1px 0 rgba(255,255,255,.7);white-space:nowrap;padding:4px 2px;transition:color .25s}
+  .hbtn:hover{color:var(--gold)}
+  .hbtn svg{width:15px;height:15px;fill:currentColor}
+  .meta,#patchSel{display:none}
 
   /* ───────── 벽 (뿌리직업 부조) : 한 줄 5개, 한 화면 2줄 ───────── */
   .wall{display:grid;grid-template-columns:repeat(5,1fr);padding-top:var(--hdr)}
@@ -51,9 +57,16 @@
   .tile.blank{cursor:default} .tile.blank:hover{background:none}
   .tile .relief{width:min(54%,200px);aspect-ratio:1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .tile:hover .relief{transform:translateY(-3px) scale(1.03)}
-  .tile .cap{text-align:center;line-height:1.5}
-  .tile .cap b{display:block;font-weight:500;font-size:15px;letter-spacing:.12em;color:var(--ink)}
+  .tile .cap{position:relative;align-self:stretch;text-align:center;line-height:1.5}
+  .tile .cap b{display:block;font-weight:500;font-size:15px;letter-spacing:.12em;padding-left:.12em;color:var(--ink)}
+  /* (남)/(여)는 이름 아랫줄 · 이름 위치는 그대로 두고 아래에만 붙임 */
+  .tile .cap .sex{position:absolute;left:0;right:0;top:100%;font-size:13px;letter-spacing:.12em;padding-left:.12em;color:var(--ink2)}
   .tile .cap small{font-family:var(--caps);font-size:11px;letter-spacing:.2em;color:var(--ink3)}
+  /* 변경 개수 배지 (카드 우상단) · 얇은 테두리 + 금빛 숫자 */
+  .tile .badge{position:absolute;top:18px;right:18px;min-width:32px;height:28px;padding:0 9px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(80,70,55,.5);
+    font-family:var(--caps);font-variant-numeric:lining-nums;font-weight:700;font-size:19px;line-height:1;
+    letter-spacing:0;color:#7a5b20}
   .tile.quiet .cap b{color:var(--ink2)}
   .tile.dim{opacity:.18;pointer-events:none}
 
@@ -90,26 +103,40 @@
   .orn{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--caps);font-size:11px;
     letter-spacing:.3em;color:var(--ink3);text-transform:uppercase;margin:0 0 14px}
   .orn::before,.orn::after{content:"";width:44px;height:1px;background:rgba(80,70,55,.25)}
-  .jname{text-align:center;font-size:34px;font-weight:500;letter-spacing:.14em;margin:0}
-  .jsub{text-align:center;font-family:var(--caps);font-size:12px;letter-spacing:.2em;color:var(--ink3);margin:6px 0 34px}
+  .jname{text-align:center;font-size:34px;font-weight:500;letter-spacing:.14em;margin:0 0 34px}
+  .jsub{text-align:center;font-family:var(--caps);font-size:12px;letter-spacing:.2em;color:var(--ink3);margin:-6px 0 16px}
+
+  /* ───────── 전환 효과 ───────── */
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes heroIn{from{opacity:0;transform:scale(.94) translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+  #panel.anim{animation:fadeIn .45s ease both}                       /* 뿌리 클래스 열 때와 같은 페이드 */
+  .stage .hero.anim{animation:heroIn .6s cubic-bezier(.2,.7,.2,1) both}
+  #panel.anim .jsub,#panel.anim .row,#panel.anim .none-msg,#panel.anim .notes{
+    animation:slideIn .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms + 120ms)}
+  .thumb .relief{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+  .thumb small{transition:color .35s,border-color .35s}
+  .thumb.on .relief{transform:translateY(-3px) scale(1.08)}
+  .thumb:hover .relief{transform:translateY(-2px) scale(1.04)}
+  .thumb.on:hover .relief{transform:translateY(-3px) scale(1.08)}
+  @media (prefers-reduced-motion:reduce){#panel.anim,.stage .hero.anim,#panel.anim *{animation:none!important}}
   .none-msg{text-align:center;color:var(--ink3);font-size:13px;padding:30px 0}
 
   /* ───────── 패치 한 줄 (형식은 그대로, 밝은 벽 색에 맞춘 색만 지정) ───────── */
   .items{padding:0}
   .row{border-top:1px solid rgba(80,70,55,.12)}
   .row:first-child{border-top:0}
-  .row>summary{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:0 10px;padding:13px 2px;
-    cursor:pointer;list-style:none;white-space:nowrap;font-size:16px}
+  .row>summary{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;padding:13px 2px;
+    cursor:pointer;list-style:none;font-size:16px;text-align:center}
   .row>summary::-webkit-details-marker{display:none}
   .row>summary:hover{background:rgba(255,255,255,.35)}
-  .row .who{min-width:0;flex:0 1 auto;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
+  .row .who{min-width:0;max-width:100%;flex:0 1 auto;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
   .row .sk{font-weight:600;font-size:1em;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
   .row .tg{font-size:.72em;padding:1px 8px;border-radius:2px;background:rgba(138,109,51,.07);color:var(--gold);
     border:1px solid rgba(138,109,51,.35);overflow:hidden;text-overflow:ellipsis}
   .row .kind{font-size:.8em;color:var(--ink3);white-space:nowrap}
-  .row .chips{display:flex;flex-wrap:nowrap;gap:0 12px;flex:none}
-  .row .who{flex:none}
-  .kv{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
+  .row .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;flex:0 1 auto;min-width:0;max-width:100%}
+  .kv{display:inline-flex;align-items:center;justify-content:center;gap:4px 6px;flex-wrap:wrap;max-width:100%}
   .kw{font-size:.9em;color:var(--ink2)}
   .c{display:inline-flex;align-items:center;gap:4px;font-size:.86em;padding:2px 9px;border-radius:999px;
     border:1px solid rgba(80,70,55,.2);background:rgba(255,255,255,.55);white-space:nowrap;color:var(--ink2)}
@@ -124,7 +151,7 @@
   .raw{text-align:left;margin:0 2px 12px;padding:10px 12px;font-size:12.5px;background:rgba(255,255,255,.5);border-left:2px solid rgba(80,70,55,.2)}
   .raw div{margin:2px 0} .raw b{display:inline-block;width:34px;color:var(--ink3);font-weight:500}
   .raw mark{background:rgba(201,164,74,.25);color:var(--ink);padding:0 2px}
-  .raw .desc{color:var(--ink3);margin-bottom:4px}
+  .raw .desc{color:var(--ink3);margin-bottom:4px;white-space:pre-line}
   .notes{margin-top:18px;font-size:12px;color:var(--ink3);text-align:center}
   .notes ul{text-align:left}
   .notes summary{cursor:pointer;letter-spacing:.06em}
@@ -138,8 +165,8 @@
     background:radial-gradient(70% 60% at 50% 45%,rgba(255,255,255,.65),rgba(255,255,255,0) 70%),var(--wall);
     transition:opacity .9s ease,visibility .9s}
   .loader.done{opacity:0;visibility:hidden}
-  .ld-brand{font-family:var(--caps);font-size:12px;letter-spacing:.42em;color:var(--ink2);text-transform:uppercase}
-  .ld-brand b{font-weight:600;color:var(--ink)}
+  .ld-brand{font-family:var(--caps);font-size:20px;font-weight:600;letter-spacing:.3em;color:var(--ink)}
+  .ld-brand i{font-style:normal;font-weight:400;color:var(--ink3)}
   .ld-stone{position:relative;width:min(34vh,260px);aspect-ratio:1}
   .ld-stone .relief{position:absolute;inset:0;opacity:0;transform:scale(.97);transition:opacity 1.1s ease,transform 1.1s ease}
   .ld-stone .relief.on{opacity:var(--carve,.35);transform:none}
@@ -153,9 +180,10 @@
   .wall.enter .tile{opacity:0;transform:translateY(10px)}
   .wall.enter.go .tile{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
   @media (max-width:900px){
-    header{flex-wrap:wrap;height:auto;padding:10px 16px;gap:8px 14px}
-    :root{--hdr:96px}
-    .meta,.opts .lg{display:none}
+    header{width:100%;padding:0 16px 4px;column-gap:16px;-webkit-mask-image:none;mask-image:none}
+    :root{--hdr:62px}
+    .brand{font-size:15px;letter-spacing:.18em}
+    .hgroup{gap:14px}
     .wall{grid-template-columns:repeat(3,1fr)}
     .tile{height:auto;aspect-ratio:1/1.15;min-height:0}
     .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -164,21 +192,23 @@
     .stage .right{padding:20px 18px 50px;border-left:0;border-top:1px solid var(--seam)}
     .jname{font-size:26px}
   }
+  @media (max-width:560px){ .hbtn span{display:none} .hbtn svg{width:19px;height:19px} }
+
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><b>Lost Ark</b> · 밸런스 패치</div>
-  <span class="meta" id="meta"></span><span class="meta" title="화면 코드 버전">· 화면 v1129-1150</span>
-  <span class="spacer"></span>
+  <div class="brand" title="화면 v1129-1440">LOA<i>:</i>PATCH</div>
+  <span class="meta" id="meta"></span>
   <select id="patchSel" aria-label="패치 선택"></select>
-  <input type="search" id="q" placeholder="직업·약어·스킬 (예: 홀나)">
-  <span class="opts"><span class="lg"><span class="g">▲ 상향</span> <span class="r">▼ 하향</span></span>
-    <label><input type="checkbox" id="onlyNum"> 수치 변경만</label></span>
-  <span class="nav"><a id="src" href="#" target="_blank" rel="noopener">공지 원문</a><a id="rss" href="#" target="_blank">RSS</a></span>
+  <span class="hgroup">
+    <label class="hsearch"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg>
+      <input type="search" id="q" placeholder="직업 · 약어 · 스킬"></label>
+    <a class="hbtn" id="src" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M212.24,83.76l-56-56A6,6,0,0,0,152,26H56A14,14,0,0,0,42,40V216a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V88A6,6,0,0,0,212.24,83.76ZM158,46.48,193.52,82H158ZM200,218H56a2,2,0,0,1-2-2V40a2,2,0,0,1,2-2h90V88a6,6,0,0,0,6,6h50V216A2,2,0,0,1,200,218Zm-34-82a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,136Zm0,32a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,168Z"/></svg><span>공지 원문</span></a>
+  </span>
 </header>
 <div class="loader" id="loader" aria-label="불러오는 중">
-  <div class="ld-brand"><b>Lost Ark</b> · 밸런스 패치</div>
+  <div class="ld-brand">LOA<i>:</i>PATCH</div>
   <div class="ld-stone" id="ldStone"></div>
   <div class="ld-num"><span id="ldNum">0</span><small>%</small></div>
   <div class="ld-bar"><i id="ldBar"></i></div>
@@ -406,16 +436,74 @@ function itemHtml(it) {
     </summary><div class="raw">${raw}</div></details>`;
 }
 
+// ── 요약 문구 다듬기 (패치 내역 한 줄에만 적용 · 카드를 눌렀을 때 나오는 원문은 그대로) ──
+// [직업, 스킬/트라이포드 이름, 바꿀 문구, 새 문구]
+const LABEL_FIX = [
+  ['슬레이어', '막을 수 없는 분노', '시 폭주 강화 상태', '폭주 강화 상태 시'],
+  ['인파이터', '진 용출권', '내려찍 추가 공격', '내려찍기 추가공격'],
+  ['창술사', '굉열파', '면역인 공격 적중 시', '피면인 적에게 공격 적중 시'],
+  ['호크아이', '회피사격', '화살 적중 적을 즉시', '화살 적중 시'],
+  ['건슬링어', '일발필중', '소모 중첩 수에 주는 피해 최대 증가', '소모 스택당 피해량 증가'],
+  ['아르카나', '도태', '기본 공격 모든 스킬', '평타 및 스킬'],
+  ['블레이드', '어퍼 슬래쉬', '회오리 치명타 적중률 감소', '치적 감소'],
+  ['기상술사', '맑은 날', '여우비 활성화', '여우비 활성화 시'],
+  ['기상술사', '공간 가르기', '공간 가르기 ', ''],   // 앞에 붙은 스킬 이름만 지움
+];
+// 모든 직업 공통 줄임말 (순서 중요: 긴 표현부터)
+const LABEL_ALL = [
+  [/(적에게\s*)?주는\s*치명타\s*피해/g, '치피'],
+  [/(적에게\s*)?주는\s*피해량/g, '적주피'],
+  [/(적에게\s*)?주는\s*피해/g, '적주피'],
+  [/치명타\s*적중률/g, '치적'],
+];
+function relabel_(text, it) {
+  if (!text) return text;
+  const sp = v => String(v || '').replace(/\s+/g, '');      // 이름은 띄어쓰기 무시하고 비교 (회피사격 = 회피 사격)
+  let t = text;
+  LABEL_FIX.forEach(([job, nm, from, to]) => {
+    if (it.job === job && (sp(it.skill) === sp(nm) || sp(it.target) === sp(nm)) && t.includes(from) && (from.includes(to) || !t.includes(to))) t = t.split(from).join(to);
+  });
+  LABEL_ALL.forEach(([re, to]) => { t = t.replace(re, to); });
+  return t;
+}
+const summariesBase_ = summariesOf;
+summariesOf = function (it) {
+  return summariesBase_(it).map(x => ({ ...x, kw: relabel_(x.kw, it) }));
+};
+
+// ── 개별 보정 (공지 파싱이 어긋난 곳만 화면에서 바로잡음) ──
+function fixItems_(j) {
+  if (j.name !== '도화가') return;
+  const items = j.items;
+  const a = items.findIndex(it => /먹오름/.test(it.skill || '') && it.target === '헤어날 수 없는 늪');
+  const b = items.findIndex(it => it.target === '낙인 강화');
+  if (a < 0) return;
+  // 헤어날 수 없는 늪: 치명타 적중률 95% → 80% (감소)
+  const t = items[a];
+  if (!(t.diffs || []).length && /95\.0%/.test(t.before || '') && /80\.0%/.test(t.after || ''))
+    t.diffs = [{ i: 0, label: '치명타 적중률', from: '95.0%', to: '80.0%', up: false, good: false }];
+  if (b <= a) return;
+  // 먹오름 트라이포드 다음 ~ 낙인 강화 이전 카드 = 묵법 : 해우물
+  const mid = items.slice(a + 1, b);
+  mid.forEach(it => { if (/먹오름/.test(it.skill || '')) it.skill = '묵법 : 해우물'; });
+  // 문구 변경 카드 여러 장 → 한 장 (눌렀을 때 문구 전체를 한 번에)
+  const notes = mid.filter(it => it.type === 'note' && !(it.diffs || []).length);
+  if (notes.length > 1) {
+    notes[0].desc = notes.map(n => n.desc).join('\n');
+    j.items = items.filter(it => !notes.slice(1).includes(it));
+  }
+}
+
 // ── 뿌리직업 묶음 (표시용). 신규 직업은 여기에 추가하세요.
 const ROOT_GROUPS = [
-  ['데런', ['리퍼', '블레이드', '소울이터', '데모닉']],
   ['슈샤이어(남)', ['디스트로이어', '워로드', '홀리나이트', '버서커']],
   ['슈샤이어(여)', ['슬레이어', '발키리']],
-  ['실린', ['소서리스', '서머너', '바드', '아르카나']],
-  ['아르데타인(남)', ['데빌헌터', '블래스터', '스카우터', '호크아이']],
-  ['아르데타인(여)', ['건슬링어']],
   ['애니츠(남)', ['스트라이커', '브레이커']],
   ['애니츠(여)', ['배틀마스터', '인파이터', '기공사', '창술사']],
+  ['아르데타인(남)', ['데빌헌터', '블래스터', '스카우터', '호크아이']],
+  ['아르데타인(여)', ['건슬링어']],
+  ['실린', ['소서리스', '서머너', '바드', '아르카나']],
+  ['데런', ['리퍼', '블레이드', '소울이터', '데모닉']],
   ['요즈(여)', ['기상술사', '환수사', '도화가']],
   ['요즈(남)', ['차원술사']],
   ['가디언나이트', ['가디언나이트']],
@@ -427,6 +515,7 @@ function buildRoots() {
   const found = {};
   (DATA.groups || []).forEach(g => g.jobs.forEach(j => {
     j.items.forEach(it => { it.job = j.name; });   // 낙인 규칙 등에서 쓰는 직업 이름
+    fixItems_(j);
     found[j.name] = j;
   }));
   const icons = DATA.jobIcons || {};
@@ -465,7 +554,8 @@ function renderWall() {
     const hit = !q || r.jobs.some(j => rowsOf(j).rows.length || jobMatches(j.name, q)) || norm(r.name).includes(q);
     return `<button class="tile ${total ? '' : 'quiet'} ${hit ? '' : 'dim'}" data-k="${k}">
       ${reliefHtml(r.icon, r.name)}
-      <span class="cap"><b>${esc(r.name)}</b><small>${total ? `변경 ${total}` : '변경 없음'}</small></span>
+      ${total ? `<span class="badge" title="변경 ${total}건">${total}</span>` : ''}
+      <span class="cap">${(m => m ? `<b>${esc(m[1])}</b><span class="sex">${esc(m[2])}</span>` : `<b>${esc(r.name)}</b>`)(r.name.match(/^(.+?)(\([^)]*\))$/))}</span>
     </button>`;
   }).join('');
   const pad = (5 - ROOTS.length % 5) % 5;            // 마지막 줄을 빈 석고 칸으로 채움
@@ -488,6 +578,7 @@ function openRoot(k) {
   renderStage();
 }
 function closeStage() {
+  shownKey_ = '';
   $('#stage').classList.remove('on');
   $('#stage').setAttribute('aria-hidden', 'true');
   view.root = -1;
@@ -565,19 +656,27 @@ function startLoader() {
   setTimeout(complete, 15000);                      // 안전장치: 15초 지나면 그냥 진행
   requestAnimationFrame(tick);
 }
-function setHero(j) {
+function setHero(j, anim) {
   const src = hdCache[j.name] || (hdReady ? j.icon : '');     // 고해상도가 오기 전엔 흐린 이미지를 띄우지 않음
+  const cls = 'hero relief' + (anim ? ' anim' : '');
   $('#hero').outerHTML = src
-    ? `<div class="hero relief" id="hero" style="--m:url('${src}')"><i></i></div>`
-    : `<div class="hero relief" id="hero"></div>`;
+    ? `<div class="${cls}" id="hero" style="--m:url('${src}')"><i></i></div>`
+    : `<div class="${cls}" id="hero"></div>`;
 }
+let shownKey_ = '';
 function renderStage() {
   const r = ROOTS[view.root]; if (!r) return;
   const j = r.jobs.find(x => x.name === view.job) || r.jobs[0];
-  setHero(j);
-  $('#thumbs').innerHTML = r.jobs.length > 1 ? r.jobs.map(x =>
+  const key = view.root + '|' + j.name, changed = key !== shownKey_;      // 직업이 바뀔 때만 애니메이션
+  const sameRoot = shownKey_.split('|')[0] === String(view.root) && $('#thumbs').children.length;
+  shownKey_ = key;
+  if (changed) setHero(j, true);
+  if (sameRoot && r.jobs.length > 1) {
+    // 같은 뿌리 안에서 이동: 아이콘을 다시 그리지 않고 선택 표시만 바꿔서 부드럽게 전환
+    document.querySelectorAll('.thumb').forEach(b => b.classList.toggle('on', b.dataset.j === j.name));
+  } else $('#thumbs').innerHTML = r.jobs.length > 1 ? r.jobs.map(x =>
     `<button class="thumb ${x.name === j.name ? 'on' : ''} ${rowsOf(x).rows.length ? '' : 'none'}" data-j="${esc(x.name)}">
-       ${reliefHtml(x.icon, x.name)}<small>${esc(x.name)}</small></button>`).join('') : '';
+       ${reliefHtml(hdCache[x.name] || x.icon, x.name)}<small>${esc(x.name)}</small></button>`).join('') : '';
   document.querySelectorAll('.thumb').forEach(b => b.onclick = () => { view.job = b.dataset.j; renderStage(); });
 
   const { rows, extra } = rowsOf(j);
@@ -586,22 +685,20 @@ function renderStage() {
     <div class="rtop"><span>${esc(cur.date || '')}</span><button class="close" id="close" aria-label="닫기">✕</button></div>
     <div class="orn">${esc(r.name)}</div>
     <h2 class="jname">${esc(j.name)}</h2>
-    <div class="jsub">${rows.length ? `변경 ${rows.length}건` : '이번 패치 변경 없음'}</div>
-    ${rows.length ? `<div class="orn">패치 내역</div><div class="items">${rows.map(itemHtml).join('')}</div>` : '<div class="none-msg">이번 업데이트에서 바뀐 수치가 없습니다.</div>'}
+    ${rows.length ? `<div class="orn">패치 내역</div><div class="jsub">변경 ${rows.length}건</div><div class="items">${rows.map(itemHtml).join('')}</div>` : '<div class="none-msg">이번 업데이트에서 바뀐 수치가 없습니다.</div>'}
     ${extra.length ? `<div class="notes"><details><summary>안내 문구 ${extra.length}개</summary><ul>${extra.map(n => `<li>${esc(n.desc)}</li>`).join('')}</ul></details></div>` : ''}`;
   $('#close').onclick = closeStage;
-  $('#panel').scrollTop = 0;
+  const panel = $('#panel');
+  if (changed) {
+    panel.scrollTop = 0;
+    panel.querySelectorAll('.jsub,.row,.none-msg,.notes').forEach((el, i) => el.style.setProperty('--i', i));
+    panel.classList.remove('anim'); void panel.offsetWidth; panel.classList.add('anim');   // 애니메이션 다시 시작
+  } else panel.classList.remove('anim');                       // 검색 등으로 다시 그릴 땐 움직이지 않음
   fitRows();
 }
 
-// 패치 요소 하나 = 한 줄. 패널 폭을 넘으면 그 줄만 글자를 줄여서 맞춤 (최소 11px)
-function fitRows() {
-  document.querySelectorAll('#panel .row>summary').forEach(el => {
-    let size = 16;
-    el.style.fontSize = size + 'px';
-    while (el.scrollWidth > el.clientWidth + 1 && size > 11) { size -= 0.5; el.style.fontSize = size + 'px'; }
-  });
-}
+// 패치 글자 크기는 16px로 고정. 한 줄을 넘는 내용은 화면 폭에 맞춰 자동으로 줄바꿈 (CSS)
+function fitRows() {}
 window.addEventListener('resize', () => { if (view.root >= 0) fitRows(); });
 
 function render() {
@@ -614,11 +711,9 @@ function init() {
   const cur = DATA.current;
   $('#meta').textContent = cur ? `${cur.date} · ${cur.title}` : '';
   $('#src').href = cur ? cur.url : '#';
-  $('#rss').href = (DATA.appUrl || '') + '?view=rss';
   $('#patchSel').innerHTML = (DATA.patches || []).map(p =>
     `<option value="${esc(p.id)}" ${cur && p.id === cur.id ? 'selected' : ''}>${esc(p.date)} (${p.count}건)</option>`).join('');
   $('#patchSel').onchange = e => { window.top.location.href = DATA.appUrl + '?patch=' + e.target.value; };
-  $('#onlyNum').onchange = e => { state.onlyNum = e.target.checked; render(); };
   $('#q').oninput = e => { state.q = e.target.value; render(); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStage(); });
   render();
