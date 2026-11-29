@@ -31,10 +31,11 @@
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
     -webkit-mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent);
             mask-image:linear-gradient(to right,transparent,#000 60px,#000 calc(100% - 60px),transparent);user-select:none}
-  /* 새긴 글씨: 짙은 돌색 + 아래쪽 흰 빛 한 줄 */
-  .brand{font-family:var(--caps);font-size:19px;font-weight:600;letter-spacing:.24em;color:rgba(58,57,52,.85);
-    text-shadow:0 1px 0 rgba(255,255,255,.75);white-space:nowrap;line-height:1}
-  .brand i{font-style:normal;font-weight:400;color:rgba(58,57,52,.45);margin:0 .08em 0 -.04em}
+  /* 로고: 굵게 · 크게 새긴 글씨 (위쪽은 파인 그늘, 아래쪽은 흰 빛) */
+  .brand{font-family:var(--caps);font-size:27px;font-weight:700;letter-spacing:.2em;line-height:1;white-space:nowrap;
+    color:#55524b;
+    text-shadow:0 -1px 0 rgba(40,36,28,.18),0 1px 0 #fff}
+  .brand i{font-style:normal;font-weight:500;color:#a39f95;margin:0 .06em 0 -.04em}
   .hgroup{display:inline-flex;align-items:center;gap:30px;flex:0 1 460px;min-width:0}
   .hsearch{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:9px;padding:5px 2px 6px;color:#66645c;
     border-bottom:1px solid rgba(58,57,52,.28);box-shadow:0 1px 0 rgba(255,255,255,.8)}
@@ -58,16 +59,19 @@
   .tile .relief{width:min(54%,200px);aspect-ratio:1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .tile:hover .relief{transform:translateY(-3px) scale(1.03)}
   .tile .cap{position:relative;align-self:stretch;text-align:center;line-height:1.5}
-  .tile .cap b{display:block;font-weight:500;font-size:15px;letter-spacing:.12em;padding-left:.12em;color:var(--ink)}
+  /* 헤더와 같은 '돌에 새긴 글씨': 짙은 돌색 + 아래쪽 흰 빛 한 줄 */
+  .tile .cap b{display:block;font-weight:500;font-size:15px;letter-spacing:.12em;padding-left:.12em;color:rgba(58,57,52,.85);
+    text-shadow:0 1px 0 rgba(255,255,255,.75)}
   /* (남)/(여)는 이름 아랫줄 · 이름 위치는 그대로 두고 아래에만 붙임 */
-  .tile .cap .sex{position:absolute;left:0;right:0;top:100%;font-size:13px;letter-spacing:.12em;padding-left:.12em;color:var(--ink2)}
+  .tile .cap .sex{position:absolute;left:0;right:0;top:100%;font-size:13px;letter-spacing:.12em;padding-left:.12em;color:#66645c;text-shadow:0 1px 0 rgba(255,255,255,.7)}
   .tile .cap small{font-family:var(--caps);font-size:11px;letter-spacing:.2em;color:var(--ink3)}
   /* 변경 개수 배지 (카드 우상단) · 얇은 테두리 + 금빛 숫자 */
   .tile .badge{position:absolute;top:18px;right:18px;min-width:32px;height:28px;padding:0 9px;border-radius:14px;
     display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(80,70,55,.5);
     font-family:var(--caps);font-variant-numeric:lining-nums;font-weight:700;font-size:19px;line-height:1;
     letter-spacing:0;color:#7a5b20}
-  .tile.quiet .cap b{color:var(--ink2)}
+  .tile .badge.new{font-size:14px;letter-spacing:.04em;height:24px;min-width:0;border-radius:12px;padding:0 10px 0 calc(10px + .04em)}
+  .tile.quiet .cap b{color:rgba(58,57,52,.6)}
   .tile.dim{opacity:.18;pointer-events:none}
 
   /* 부조 효과: 아이콘 모양으로 석고를 깎아낸 듯 (빛은 왼쪽 위) */
@@ -89,6 +93,17 @@
     background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%)}
   .stage .hero{width:min(52vh,40vw);aspect-ratio:1;transition:opacity .35s}
   .stage .hero.fade{opacity:0}
+  /* 직업 메달리온: 뿌리 클래스별 테두리 장식 + 오목한 석판 + 가운데 직업 문양 */
+  .medal{position:relative;width:min(60vh,44vw)!important}
+  .medal>.relief{position:absolute;inset:0}
+  .medal>.mi{inset:27%}
+  .medal>.field{position:absolute;inset:17.6%;border-radius:50%;
+    background:radial-gradient(circle at 38% 32%,#f2efe8,#e2ddd3 70%,#d6d0c4);
+    box-shadow:inset 6px 9px 16px rgba(60,46,28,.28),inset -4px -5px 10px rgba(255,255,255,.9)}
+  /* 오른쪽 직업 이름 왼편의 작은 직업 아이콘 */
+  .jtitle{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 34px}
+  .jtitle .jname{margin:0}
+  .jtitle .relief{width:54px;height:54px;flex:none}
   .thumbs{display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
   .thumb{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;
     font:inherit;color:var(--ink3);padding:0}
@@ -100,6 +115,10 @@
   .rtop{display:flex;justify-content:space-between;align-items:center;font-family:var(--caps);font-size:11px;
     letter-spacing:.28em;color:var(--ink3);text-transform:uppercase;margin-bottom:34px}
   .close{border:0;background:none;font-size:20px;line-height:1;color:var(--ink2);cursor:pointer}
+  /* 내용이 짧으면 패널 세로 가운데, 길면 위에서부터 이어지고 스크롤 */
+  .stage .right{display:flex;flex-direction:column}
+  .rtop{flex:none}
+  .pbody{margin:auto 0;padding-bottom:48px;flex:none}
   .orn{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--caps);font-size:11px;
     letter-spacing:.3em;color:var(--ink3);text-transform:uppercase;margin:0 0 14px}
   .orn::before,.orn::after{content:"";width:44px;height:1px;background:rgba(80,70,55,.25)}
@@ -136,6 +155,8 @@
     border:1px solid rgba(138,109,51,.35);overflow:hidden;text-overflow:ellipsis}
   .row .kind{font-size:.8em;color:var(--ink3);white-space:nowrap}
   .row .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;flex:0 1 auto;min-width:0;max-width:100%}
+  /* 한 줄에 수치 변경이 2개 이상이면 스킬 이름 아래에 한 줄씩 차례로 */
+  .row .chips:has(.kv + .kv){flex-direction:column;align-items:center;flex:1 1 100%;gap:6px}
   .kv{display:inline-flex;align-items:center;justify-content:center;gap:4px 6px;flex-wrap:wrap;max-width:100%}
   .kw{font-size:.9em;color:var(--ink2)}
   .c{display:inline-flex;align-items:center;gap:4px;font-size:.86em;padding:2px 9px;border-radius:999px;
@@ -182,23 +203,72 @@
   @media (max-width:900px){
     header{width:100%;padding:0 16px 4px;column-gap:16px;-webkit-mask-image:none;mask-image:none}
     :root{--hdr:62px}
-    .brand{font-size:15px;letter-spacing:.18em}
+    .brand{font-size:20px;letter-spacing:.16em}
     .hgroup{gap:14px}
     .wall{grid-template-columns:repeat(3,1fr)}
     .tile{height:auto;aspect-ratio:1/1.15;min-height:0}
     .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr}
     .stage .left{padding:56px 16px 18px;gap:16px}
     .stage .hero{width:38vw}
+    .medal{width:min(46vw,300px)!important}
+    .jtitle .relief{width:40px;height:40px}
     .stage .right{padding:20px 18px 50px;border-left:0;border-top:1px solid var(--seam)}
     .jname{font-size:26px}
   }
   @media (max-width:560px){ .hbtn span{display:none} .hbtn svg{width:19px;height:19px} }
 
+
+  /* ───────── 새김 효과 (로고와 같은 방식: 위쪽 파인 그늘 + 아래쪽 흰 빛) ───────── */
+  /* 또렷하게: 반투명 글자색 → 불투명 돌색, 번지는 흰 광채 제거, 위쪽 그늘은 큰 글씨에만 아주 옅게 */
+  :root{
+    --carve:#55524b;
+    --eng:0 1px 0 rgba(255,255,255,.95);
+    --eng-strong:0 -1px 0 rgba(40,36,28,.16),0 1px 0 #fff;
+  }
+  /* 뿌리 클래스 이름 */
+  .tile .cap b{font-weight:700;color:var(--carve);text-shadow:var(--eng-strong)}
+  .tile .cap .sex{font-weight:600;color:#7a766d;text-shadow:var(--eng)}
+  .tile.quiet .cap b{color:#8d897f}
+  /* 직업 화면: 작은 직업 이름 */
+  .thumb small{font-weight:600;color:#8a867c;text-shadow:var(--eng)}
+  .thumb.on small{color:var(--carve)}
+  /* 직업 화면: 오른쪽 패널 전체 */
+  .stage .right{text-shadow:var(--eng)}
+  .rtop,.orn,.jsub,.none-msg{color:#7f7b72;font-weight:600}
+  .orn::before,.orn::after{box-shadow:0 1px 0 rgba(255,255,255,.85)}
+  .jname{font-weight:700;color:var(--carve);text-shadow:var(--eng-strong)}
+  .row .sk{font-weight:700;color:var(--carve);text-shadow:var(--eng-strong)}
+  .row .kind{color:#8a867c;font-weight:600}
+  .kw{color:#5f5b53;font-weight:600}
+  .row{border-top-color:rgba(66,63,56,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .row:first-child{box-shadow:none}
+  .c{text-shadow:0 1px 0 rgba(255,255,255,.85)}
+  .raw{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+  /* ───────── 모바일 ───────── */
+  @media (max-width:900px){
+    /* New 배지: 작게, 카드 모서리에 붙여 아이콘을 가리지 않게 */
+    .tile .badge.new{top:8px;right:8px;font-size:11px;height:19px;border-radius:10px;border-width:1px;padding:0 7px 0 calc(7px + .04em)}
+    /* 직업 화면: 화면 전체가 한 번에 스크롤, 위쪽(메달리온+직업 고르기)은 상단에 붙음 */
+    .stage{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+    .stage .left{position:sticky;top:0;z-index:3;gap:16px;
+      background:linear-gradient(var(--wall) 88%,rgba(236,235,230,0));transition:padding .35s ease,gap .35s ease}
+    .stage .right{overflow:visible;border-top:0}
+    .stage .right .pbody{margin:0}
+    .medal{transition:width .4s cubic-bezier(.2,.7,.2,1),opacity .3s ease,margin .4s}
+    .thumb .relief{transition:width .35s,height .35s,transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+    /* 위로 쓸어 올리면: 메달리온은 사라지고 직업 아이콘·이름만 남음 */
+    .stage.compact .left{padding:10px 12px 8px;gap:0;box-shadow:0 1px 0 rgba(255,255,255,.8),0 6px 14px -10px rgba(60,46,28,.35)}
+    .stage.compact .medal{width:0!important;opacity:0;margin:0}
+    .stage.compact .thumb .relief{width:36px;height:36px}
+    .stage.compact .thumb{gap:4px}
+    .stage.compact .right{min-height:calc(100vh + 120px)}   /* 내역이 짧아도 접힌 채로 머물 수 있게 */
+  }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand" title="화면 v1129-1440">LOA<i>:</i>PATCH</div>
+  <div class="brand" title="화면 v1129-1720">LOA<i>:</i>PATCH</div>
   <span class="meta" id="meta"></span>
   <select id="patchSel" aria-label="패치 선택"></select>
   <span class="hgroup">
@@ -472,7 +542,15 @@ summariesOf = function (it) {
 };
 
 // ── 개별 보정 (공지 파싱이 어긋난 곳만 화면에서 바로잡음) ──
+// 같은 스킬의 '문구 변경' 카드 여러 장 → 한 장 (눌렀을 때 문구 전체를 줄바꿈으로 한 번에)
+function mergeNotes_(j, skill) {
+  const notes = j.items.filter(it => it.type === 'note' && !(it.diffs || []).length && (it.skill || it.target) === skill);
+  if (notes.length < 2) return;
+  notes[0].desc = notes.map(n => n.desc).join('\n');
+  j.items = j.items.filter(it => !notes.slice(1).includes(it));
+}
 function fixItems_(j) {
+  if (j.name === '바드') mergeNotes_(j, '율동의 하프');
   if (j.name !== '도화가') return;
   const items = j.items;
   const a = items.findIndex(it => /먹오름/.test(it.skill || '') && it.target === '헤어날 수 없는 늪');
@@ -493,6 +571,21 @@ function fixItems_(j) {
     j.items = items.filter(it => !notes.slice(1).includes(it));
   }
 }
+
+// ── 뿌리 클래스별 메달리온 테두리 [바깥 테두리, 테두리 위 장식] (새로 디자인한 문양)
+const ROOT_RINGS = {
+  '슈샤이어(남)': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath d=%22M199.5 25.1 L220.0 -12.0 L240.5 25.1Z%22/%3E%3Cpath d=%22M343.3 67.7 L384.0 56.0 L372.3 96.7Z%22/%3E%3Cpath d=%22M414.9 199.5 L452.0 220.0 L414.9 240.5Z%22/%3E%3Cpath d=%22M372.3 343.3 L384.0 384.0 L343.3 372.3Z%22/%3E%3Cpath d=%22M240.5 414.9 L220.0 452.0 L199.5 414.9Z%22/%3E%3Cpath d=%22M96.7 372.3 L56.0 384.0 L67.7 343.3Z%22/%3E%3Cpath d=%22M25.1 240.5 L-12.0 220.0 L25.1 199.5Z%22/%3E%3Cpath d=%22M67.7 96.7 L56.0 56.0 L96.7 67.7Z%22/%3E%3Cpath d=%22M280.6 33.6 L300.2 21.6 L305.9 43.8Z%22/%3E%3Cpath d=%22M394.6 131.0 L417.0 136.4 L405.3 156.2Z%22/%3E%3Cpath d=%22M406.4 280.6 L418.4 300.2 L396.2 305.9Z%22/%3E%3Cpath d=%22M309.0 394.6 L303.6 417.0 L283.8 405.3Z%22/%3E%3Cpath d=%22M159.4 406.4 L139.8 418.4 L134.1 396.2Z%22/%3E%3Cpath d=%22M45.4 309.0 L23.0 303.6 L34.7 283.8Z%22/%3E%3Cpath d=%22M33.6 159.4 L21.6 139.8 L43.8 134.1Z%22/%3E%3Cpath d=%22M131.0 45.4 L136.4 23.0 L156.2 34.7Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%22220.0%22 cy=%2249.0%22 r=%225%22/%3E%3Ccircle cx=%22284.1%22 cy=%2261.5%22 r=%225%22/%3E%3Ccircle cx=%22338.8%22 cy=%2297.0%22 r=%225%22/%3E%3Ccircle cx=%22376.2%22 cy=%22150.4%22 r=%225%22/%3E%3Ccircle cx=%22390.9%22 cy=%22214.0%22 r=%225%22/%3E%3Ccircle cx=%22380.7%22 cy=%22278.5%22 r=%225%22/%3E%3Ccircle cx=%22347.1%22 cy=%22334.4%22 r=%225%22/%3E%3Ccircle cx=%22295.0%22 cy=%22373.7%22 r=%225%22/%3E%3Ccircle cx=%22231.9%22 cy=%22390.6%22 r=%225%22/%3E%3Ccircle cx=%22167.2%22 cy=%22382.6%22 r=%225%22/%3E%3Ccircle cx=%22110.1%22 cy=%22351.0%22 r=%225%22/%3E%3Ccircle cx=%2269.0%22 cy=%22300.3%22 r=%225%22/%3E%3Ccircle cx=%2249.9%22 cy=%22237.9%22 r=%225%22/%3E%3Ccircle cx=%2255.6%22 cy=%22172.9%22 r=%225%22/%3E%3Ccircle cx=%2285.3%22 cy=%22114.7%22 r=%225%22/%3E%3Ccircle cx=%22134.5%22 cy=%2271.9%22 r=%225%22/%3E%3Ccircle cx=%22196.2%22 cy=%2250.7%22 r=%225%22/%3E%3C/g%3E%3C/svg%3E'],
+  '슈샤이어(여)': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath d=%22M338.0 63.5 Q347.2 49.7 342.6 33.8 Q333.4 47.6 338.0 63.5Z%22/%3E%3Cpath d=%22M358.6 81.4 Q374.1 75.8 379.8 60.2 Q364.2 65.9 358.6 81.4Z%22/%3E%3Cpath d=%22M376.5 102.0 Q392.4 106.6 406.2 97.4 Q390.3 92.8 376.5 102.0Z%22/%3E%3Cpath d=%22M376.5 338.0 Q390.3 347.2 406.2 342.6 Q392.4 333.4 376.5 338.0Z%22/%3E%3Cpath d=%22M358.6 358.6 Q364.2 374.1 379.8 379.8 Q374.1 364.2 358.6 358.6Z%22/%3E%3Cpath d=%22M338.0 376.5 Q333.4 392.4 342.6 406.2 Q347.2 390.3 338.0 376.5Z%22/%3E%3Cpath d=%22M102.0 376.5 Q92.8 390.3 97.4 406.2 Q106.6 392.4 102.0 376.5Z%22/%3E%3Cpath d=%22M81.4 358.6 Q65.9 364.2 60.2 379.8 Q75.8 374.1 81.4 358.6Z%22/%3E%3Cpath d=%22M63.5 338.0 Q47.6 333.4 33.8 342.6 Q49.7 347.2 63.5 338.0Z%22/%3E%3Cpath d=%22M63.5 102.0 Q49.7 92.8 33.8 97.4 Q47.6 106.6 63.5 102.0Z%22/%3E%3Cpath d=%22M81.4 81.4 Q75.8 65.9 60.2 60.2 Q65.9 75.8 81.4 81.4Z%22/%3E%3Cpath d=%22M102.0 63.5 Q106.6 47.6 97.4 33.8 Q92.8 49.7 102.0 63.5Z%22/%3E%3Cpath d=%22M202.9 24.7 L220.0 -2.0 L237.1 24.7Z%22/%3E%3Cpath d=%22M415.3 202.9 L442.0 220.0 L415.3 237.1Z%22/%3E%3Cpath d=%22M237.1 415.3 L220.0 442.0 L202.9 415.3Z%22/%3E%3Cpath d=%22M24.7 237.1 L-2.0 220.0 L24.7 202.9Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M220.0 57.0 L211.1 49.2 L220.0 41.0 L228.9 49.2Z%22/%3E%3Cpath d=%22M301.5 78.8 L297.6 67.6 L309.5 65.0 L313.1 76.6Z%22/%3E%3Cpath d=%22M361.2 138.5 L363.4 126.9 L375.0 130.5 L372.4 142.4Z%22/%3E%3Cpath d=%22M383.0 220.0 L390.8 211.1 L399.0 220.0 L390.8 228.9Z%22/%3E%3Cpath d=%22M361.2 301.5 L372.4 297.6 L375.0 309.5 L363.4 313.1Z%22/%3E%3Cpath d=%22M301.5 361.2 L313.1 363.4 L309.5 375.0 L297.6 372.4Z%22/%3E%3Cpath d=%22M220.0 383.0 L228.9 390.8 L220.0 399.0 L211.1 390.8Z%22/%3E%3Cpath d=%22M138.5 361.2 L142.4 372.4 L130.5 375.0 L126.9 363.4Z%22/%3E%3Cpath d=%22M78.8 301.5 L76.6 313.1 L65.0 309.5 L67.6 297.6Z%22/%3E%3Cpath d=%22M57.0 220.0 L49.2 228.9 L41.0 220.0 L49.2 211.1Z%22/%3E%3Cpath d=%22M78.8 138.5 L67.6 142.4 L65.0 130.5 L76.6 126.9Z%22/%3E%3Cpath d=%22M138.5 78.8 L126.9 76.6 L130.5 65.0 L142.4 67.6Z%22/%3E%3C/g%3E%3C/svg%3E'],
+  '애니츠(남)': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Ccircle cx=%22220.0%22 cy=%2221.0%22 r=%2213%22/%3E%3Ccircle cx=%22288.1%22 cy=%2233.0%22 r=%2213%22/%3E%3Ccircle cx=%22347.9%22 cy=%2267.6%22 r=%2213%22/%3E%3Ccircle cx=%22392.3%22 cy=%22120.5%22 r=%2213%22/%3E%3Ccircle cx=%22416.0%22 cy=%22185.4%22 r=%2213%22/%3E%3Ccircle cx=%22416.0%22 cy=%22254.6%22 r=%2213%22/%3E%3Ccircle cx=%22392.3%22 cy=%22319.5%22 r=%2213%22/%3E%3Ccircle cx=%22347.9%22 cy=%22372.4%22 r=%2213%22/%3E%3Ccircle cx=%22288.1%22 cy=%22407.0%22 r=%2213%22/%3E%3Ccircle cx=%22220.0%22 cy=%22419.0%22 r=%2213%22/%3E%3Ccircle cx=%22151.9%22 cy=%22407.0%22 r=%2213%22/%3E%3Ccircle cx=%2292.1%22 cy=%22372.4%22 r=%2213%22/%3E%3Ccircle cx=%2247.7%22 cy=%22319.5%22 r=%2213%22/%3E%3Ccircle cx=%2224.0%22 cy=%22254.6%22 r=%2213%22/%3E%3Ccircle cx=%2224.0%22 cy=%22185.4%22 r=%2213%22/%3E%3Ccircle cx=%2247.7%22 cy=%22120.5%22 r=%2213%22/%3E%3Ccircle cx=%2292.1%22 cy=%2267.6%22 r=%2213%22/%3E%3Ccircle cx=%22151.9%22 cy=%2233.0%22 r=%2213%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M212.0 49.0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z M216.0 49.0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M332.9 99.1 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z M336.9 99.1 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M383.0 220.0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z M387.0 220.0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M332.9 340.9 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z M336.9 340.9 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M212.0 391.0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z M216.0 391.0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M91.1 340.9 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z M95.1 340.9 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M41.0 220.0 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z M45.0 220.0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M91.1 99.1 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0Z M95.1 99.1 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0Z%22/%3E%3C/g%3E%3C/svg%3E'],
+  '애니츠(여)': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath d=%22M220.0 28.0 Q194.5 12.6 220.0 -6.0 Q245.5 12.6 220.0 28.0Z%22/%3E%3Cpath d=%22M293.5 42.6 Q275.9 18.6 306.5 11.2 Q322.9 38.1 293.5 42.6Z%22/%3E%3Cpath d=%22M355.8 84.2 Q348.7 55.3 379.8 60.2 Q384.7 91.3 355.8 84.2Z%22/%3E%3Cpath d=%22M397.4 146.5 Q401.9 117.1 428.8 133.5 Q421.4 164.1 397.4 146.5Z%22/%3E%3Cpath d=%22M412.0 220.0 Q427.4 194.5 446.0 220.0 Q427.4 245.5 412.0 220.0Z%22/%3E%3Cpath d=%22M397.4 293.5 Q421.4 275.9 428.8 306.5 Q401.9 322.9 397.4 293.5Z%22/%3E%3Cpath d=%22M355.8 355.8 Q384.7 348.7 379.8 379.8 Q348.7 384.7 355.8 355.8Z%22/%3E%3Cpath d=%22M293.5 397.4 Q322.9 401.9 306.5 428.8 Q275.9 421.4 293.5 397.4Z%22/%3E%3Cpath d=%22M220.0 412.0 Q245.5 427.4 220.0 446.0 Q194.5 427.4 220.0 412.0Z%22/%3E%3Cpath d=%22M146.5 397.4 Q164.1 421.4 133.5 428.8 Q117.1 401.9 146.5 397.4Z%22/%3E%3Cpath d=%22M84.2 355.8 Q91.3 384.7 60.2 379.8 Q55.3 348.7 84.2 355.8Z%22/%3E%3Cpath d=%22M42.6 293.5 Q38.1 322.9 11.2 306.5 Q18.6 275.9 42.6 293.5Z%22/%3E%3Cpath d=%22M28.0 220.0 Q12.6 245.5 -6.0 220.0 Q12.6 194.5 28.0 220.0Z%22/%3E%3Cpath d=%22M42.6 146.5 Q18.6 164.1 11.2 133.5 Q38.1 117.1 42.6 146.5Z%22/%3E%3Cpath d=%22M84.2 84.2 Q55.3 91.3 60.2 60.2 Q91.3 55.3 84.2 84.2Z%22/%3E%3Cpath d=%22M146.5 42.6 Q117.1 38.1 133.5 11.2 Q164.1 18.6 146.5 42.6Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%22220.0%22 cy=%2249.0%22 r=%223.5%22/%3E%3Ccircle cx=%22264.3%22 cy=%2254.8%22 r=%223.5%22/%3E%3Ccircle cx=%22305.5%22 cy=%2271.9%22 r=%223.5%22/%3E%3Ccircle cx=%22340.9%22 cy=%2299.1%22 r=%223.5%22/%3E%3Ccircle cx=%22368.1%22 cy=%22134.5%22 r=%223.5%22/%3E%3Ccircle cx=%22385.2%22 cy=%22175.7%22 r=%223.5%22/%3E%3Ccircle cx=%22391.0%22 cy=%22220.0%22 r=%223.5%22/%3E%3Ccircle cx=%22385.2%22 cy=%22264.3%22 r=%223.5%22/%3E%3Ccircle cx=%22368.1%22 cy=%22305.5%22 r=%223.5%22/%3E%3Ccircle cx=%22340.9%22 cy=%22340.9%22 r=%223.5%22/%3E%3Ccircle cx=%22305.5%22 cy=%22368.1%22 r=%223.5%22/%3E%3Ccircle cx=%22264.3%22 cy=%22385.2%22 r=%223.5%22/%3E%3Ccircle cx=%22220.0%22 cy=%22391.0%22 r=%223.5%22/%3E%3Ccircle cx=%22175.7%22 cy=%22385.2%22 r=%223.5%22/%3E%3Ccircle cx=%22134.5%22 cy=%22368.1%22 r=%223.5%22/%3E%3Ccircle cx=%2299.1%22 cy=%22340.9%22 r=%223.5%22/%3E%3Ccircle cx=%2271.9%22 cy=%22305.5%22 r=%223.5%22/%3E%3Ccircle cx=%2254.8%22 cy=%22264.3%22 r=%223.5%22/%3E%3Ccircle cx=%2249.0%22 cy=%22220.0%22 r=%223.5%22/%3E%3Ccircle cx=%2254.8%22 cy=%22175.7%22 r=%223.5%22/%3E%3Ccircle cx=%2271.9%22 cy=%22134.5%22 r=%223.5%22/%3E%3Ccircle cx=%2299.1%22 cy=%2299.1%22 r=%223.5%22/%3E%3Ccircle cx=%22134.5%22 cy=%2271.9%22 r=%223.5%22/%3E%3Ccircle cx=%22175.7%22 cy=%2254.8%22 r=%223.5%22/%3E%3C/g%3E%3C/svg%3E'],
+  '아르데타인(남)': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath d=%22M207.8 26.4 L209.2 6.3 L230.8 6.3 L232.2 26.4Z%22/%3E%3Cpath d=%22M258.3 29.8 L264.9 10.8 L285.7 16.3 L281.9 36.1Z%22/%3E%3Cpath d=%22M306.3 46.2 L317.6 29.5 L336.2 40.3 L327.4 58.4Z%22/%3E%3Cpath d=%22M348.3 74.5 L363.5 61.3 L378.7 76.5 L365.5 91.7Z%22/%3E%3Cpath d=%22M381.6 112.6 L399.7 103.8 L410.5 122.4 L393.8 133.7Z%22/%3E%3Cpath d=%22M403.9 158.1 L423.7 154.3 L429.2 175.1 L410.2 181.7Z%22/%3E%3Cpath d=%22M413.6 207.8 L433.7 209.2 L433.7 230.8 L413.6 232.2Z%22/%3E%3Cpath d=%22M410.2 258.3 L429.2 264.9 L423.7 285.7 L403.9 281.9Z%22/%3E%3Cpath d=%22M393.8 306.3 L410.5 317.6 L399.7 336.2 L381.6 327.4Z%22/%3E%3Cpath d=%22M365.5 348.3 L378.7 363.5 L363.5 378.7 L348.3 365.5Z%22/%3E%3Cpath d=%22M327.4 381.6 L336.2 399.7 L317.6 410.5 L306.3 393.8Z%22/%3E%3Cpath d=%22M281.9 403.9 L285.7 423.7 L264.9 429.2 L258.3 410.2Z%22/%3E%3Cpath d=%22M232.2 413.6 L230.8 433.7 L209.2 433.7 L207.8 413.6Z%22/%3E%3Cpath d=%22M181.7 410.2 L175.1 429.2 L154.3 423.7 L158.1 403.9Z%22/%3E%3Cpath d=%22M133.7 393.8 L122.4 410.5 L103.8 399.7 L112.6 381.6Z%22/%3E%3Cpath d=%22M91.7 365.5 L76.5 378.7 L61.3 363.5 L74.5 348.3Z%22/%3E%3Cpath d=%22M58.4 327.4 L40.3 336.2 L29.5 317.6 L46.2 306.3Z%22/%3E%3Cpath d=%22M36.1 281.9 L16.3 285.7 L10.8 264.9 L29.8 258.3Z%22/%3E%3Cpath d=%22M26.4 232.2 L6.3 230.8 L6.3 209.2 L26.4 207.8Z%22/%3E%3Cpath d=%22M29.8 181.7 L10.8 175.1 L16.3 154.3 L36.1 158.1Z%22/%3E%3Cpath d=%22M46.2 133.7 L29.5 122.4 L40.3 103.8 L58.4 112.6Z%22/%3E%3Cpath d=%22M74.5 91.7 L61.3 76.5 L76.5 61.3 L91.7 74.5Z%22/%3E%3Cpath d=%22M112.6 58.4 L103.8 40.3 L122.4 29.5 L133.7 46.2Z%22/%3E%3Cpath d=%22M158.1 36.1 L154.3 16.3 L175.1 10.8 L181.7 29.8Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M213.0 49.0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M217.0 49.0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M333.9 99.1 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M337.9 99.1 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M384.0 220.0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M388.0 220.0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M333.9 340.9 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M337.9 340.9 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M213.0 391.0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M217.0 391.0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M92.1 340.9 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M96.1 340.9 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M42.0 220.0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M46.0 220.0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M92.1 99.1 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M96.1 99.1 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3C/g%3E%3C/svg%3E'],
+  '아르데타인(여)': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath d=%22M196.4 27.4 L220.0 -18.0 L243.6 27.4Z%22/%3E%3Cpath d=%22M412.6 196.4 L458.0 220.0 L412.6 243.6Z%22/%3E%3Cpath d=%22M243.6 412.6 L220.0 458.0 L196.4 412.6Z%22/%3E%3Cpath d=%22M27.4 243.6 L-18.0 220.0 L27.4 196.4Z%22/%3E%3Cpath d=%22M344.7 71.4 L374.1 65.9 L368.6 95.3Z%22/%3E%3Cpath d=%22M368.6 344.7 L374.1 374.1 L344.7 368.6Z%22/%3E%3Cpath d=%22M95.3 368.6 L65.9 374.1 L71.4 344.7Z%22/%3E%3Cpath d=%22M71.4 95.3 L65.9 65.9 L95.3 71.4Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M246.2 60.1 L249.5 42.4 L253.0 43.0 L250.1 60.8Z%22/%3E%3Cpath d=%22M273.5 67.1 L279.9 50.3 L283.2 51.5 L277.3 68.5Z%22/%3E%3Cpath d=%22M299.3 78.7 L308.5 63.2 L311.5 65.0 L302.7 80.7Z%22/%3E%3Cpath d=%22M322.6 94.6 L334.3 81.0 L337.0 83.2 L325.6 97.2Z%22/%3E%3Cpath d=%22M342.8 114.4 L356.8 103.0 L359.0 105.7 L345.4 117.4Z%22/%3E%3Cpath d=%22M359.3 137.3 L375.0 128.5 L376.8 131.5 L361.3 140.7Z%22/%3E%3Cpath d=%22M371.5 162.7 L388.5 156.8 L389.7 160.1 L372.9 166.5Z%22/%3E%3Cpath d=%22M379.2 189.9 L397.0 187.0 L397.6 190.5 L379.9 193.8Z%22/%3E%3Cpath d=%22M379.9 246.2 L397.6 249.5 L397.0 253.0 L379.2 250.1Z%22/%3E%3Cpath d=%22M372.9 273.5 L389.7 279.9 L388.5 283.2 L371.5 277.3Z%22/%3E%3Cpath d=%22M361.3 299.3 L376.8 308.5 L375.0 311.5 L359.3 302.7Z%22/%3E%3Cpath d=%22M345.4 322.6 L359.0 334.3 L356.8 337.0 L342.8 325.6Z%22/%3E%3Cpath d=%22M325.6 342.8 L337.0 356.8 L334.3 359.0 L322.6 345.4Z%22/%3E%3Cpath d=%22M302.7 359.3 L311.5 375.0 L308.5 376.8 L299.3 361.3Z%22/%3E%3Cpath d=%22M277.3 371.5 L283.2 388.5 L279.9 389.7 L273.5 372.9Z%22/%3E%3Cpath d=%22M250.1 379.2 L253.0 397.0 L249.5 397.6 L246.2 379.9Z%22/%3E%3Cpath d=%22M193.8 379.9 L190.5 397.6 L187.0 397.0 L189.9 379.2Z%22/%3E%3Cpath d=%22M166.5 372.9 L160.1 389.7 L156.8 388.5 L162.7 371.5Z%22/%3E%3Cpath d=%22M140.7 361.3 L131.5 376.8 L128.5 375.0 L137.3 359.3Z%22/%3E%3Cpath d=%22M117.4 345.4 L105.7 359.0 L103.0 356.8 L114.4 342.8Z%22/%3E%3Cpath d=%22M97.2 325.6 L83.2 337.0 L81.0 334.3 L94.6 322.6Z%22/%3E%3Cpath d=%22M80.7 302.7 L65.0 311.5 L63.2 308.5 L78.7 299.3Z%22/%3E%3Cpath d=%22M68.5 277.3 L51.5 283.2 L50.3 279.9 L67.1 273.5Z%22/%3E%3Cpath d=%22M60.8 250.1 L43.0 253.0 L42.4 249.5 L60.1 246.2Z%22/%3E%3Cpath d=%22M60.1 193.8 L42.4 190.5 L43.0 187.0 L60.8 189.9Z%22/%3E%3Cpath d=%22M67.1 166.5 L50.3 160.1 L51.5 156.8 L68.5 162.7Z%22/%3E%3Cpath d=%22M78.7 140.7 L63.2 131.5 L65.0 128.5 L80.7 137.3Z%22/%3E%3Cpath d=%22M94.6 117.4 L81.0 105.7 L83.2 103.0 L97.2 114.4Z%22/%3E%3Cpath d=%22M114.4 97.2 L103.0 83.2 L105.7 81.0 L117.4 94.6Z%22/%3E%3Cpath d=%22M137.3 80.7 L128.5 65.0 L131.5 63.2 L140.7 78.7Z%22/%3E%3Cpath d=%22M162.7 68.5 L156.8 51.5 L160.1 50.3 L166.5 67.1Z%22/%3E%3Cpath d=%22M189.9 60.8 L187.0 43.0 L190.5 42.4 L193.8 60.1Z%22/%3E%3C/g%3E%3C/svg%3E'],
+  '실린': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath d=%22M220.0 -8.0 L222.8 3.2 L234.0 6.0 L222.8 8.8 L220.0 20.0 L217.2 8.8 L206.0 6.0 L217.2 3.2Z%22/%3E%3Cpath d=%22M434.0 206.0 L436.8 217.2 L448.0 220.0 L436.8 222.8 L434.0 234.0 L431.2 222.8 L420.0 220.0 L431.2 217.2Z%22/%3E%3Cpath d=%22M220.0 420.0 L222.8 431.2 L234.0 434.0 L222.8 436.8 L220.0 448.0 L217.2 436.8 L206.0 434.0 L217.2 431.2Z%22/%3E%3Cpath d=%22M6.0 206.0 L8.8 217.2 L20.0 220.0 L8.8 222.8 L6.0 234.0 L3.2 222.8 L-8.0 220.0 L3.2 217.2Z%22/%3E%3Ccircle cx=%22273.3%22 cy=%2221.0%22 r=%223%22/%3E%3Ccircle cx=%22323.0%22 cy=%2241.6%22 r=%223%22/%3E%3Ccircle cx=%22365.7%22 cy=%2274.3%22 r=%223%22/%3E%3Ccircle cx=%22398.4%22 cy=%22117.0%22 r=%223%22/%3E%3Ccircle cx=%22419.0%22 cy=%22166.7%22 r=%223%22/%3E%3Ccircle cx=%22419.0%22 cy=%22273.3%22 r=%223%22/%3E%3Ccircle cx=%22398.4%22 cy=%22323.0%22 r=%223%22/%3E%3Ccircle cx=%22365.7%22 cy=%22365.7%22 r=%223%22/%3E%3Ccircle cx=%22323.0%22 cy=%22398.4%22 r=%223%22/%3E%3Ccircle cx=%22273.3%22 cy=%22419.0%22 r=%223%22/%3E%3Ccircle cx=%22166.7%22 cy=%22419.0%22 r=%223%22/%3E%3Ccircle cx=%22117.0%22 cy=%22398.4%22 r=%223%22/%3E%3Ccircle cx=%2274.3%22 cy=%22365.7%22 r=%223%22/%3E%3Ccircle cx=%2241.6%22 cy=%22323.0%22 r=%223%22/%3E%3Ccircle cx=%2221.0%22 cy=%22273.3%22 r=%223%22/%3E%3Ccircle cx=%2221.0%22 cy=%22166.7%22 r=%223%22/%3E%3Ccircle cx=%2241.6%22 cy=%22117.0%22 r=%223%22/%3E%3Ccircle cx=%2274.3%22 cy=%2274.3%22 r=%223%22/%3E%3Ccircle cx=%22117.0%22 cy=%2241.6%22 r=%223%22/%3E%3Ccircle cx=%22166.7%22 cy=%2221.0%22 r=%223%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M220.0 37.0 L222.5 46.5 L232.0 49.0 L222.5 51.5 L220.0 61.0 L217.5 51.5 L208.0 49.0 L217.5 46.5Z%22/%3E%3Cpath d=%22M340.9 87.1 L343.4 96.6 L352.9 99.1 L343.4 101.6 L340.9 111.1 L338.4 101.6 L328.9 99.1 L338.4 96.6Z%22/%3E%3Cpath d=%22M391.0 208.0 L393.5 217.5 L403.0 220.0 L393.5 222.5 L391.0 232.0 L388.5 222.5 L379.0 220.0 L388.5 217.5Z%22/%3E%3Cpath d=%22M340.9 328.9 L343.4 338.4 L352.9 340.9 L343.4 343.4 L340.9 352.9 L338.4 343.4 L328.9 340.9 L338.4 338.4Z%22/%3E%3Cpath d=%22M220.0 379.0 L222.5 388.5 L232.0 391.0 L222.5 393.5 L220.0 403.0 L217.5 393.5 L208.0 391.0 L217.5 388.5Z%22/%3E%3Cpath d=%22M99.1 328.9 L101.6 338.4 L111.1 340.9 L101.6 343.4 L99.1 352.9 L96.6 343.4 L87.1 340.9 L96.6 338.4Z%22/%3E%3Cpath d=%22M49.0 208.0 L51.5 217.5 L61.0 220.0 L51.5 222.5 L49.0 232.0 L46.5 222.5 L37.0 220.0 L46.5 217.5Z%22/%3E%3Cpath d=%22M99.1 87.1 L101.6 96.6 L111.1 99.1 L101.6 101.6 L99.1 111.1 L96.6 101.6 L87.1 99.1 L96.6 96.6Z%22/%3E%3Ccircle cx=%22284.1%22 cy=%2261.5%22 r=%222.5%22/%3E%3Ccircle cx=%22377.4%22 cy=%22153.2%22 r=%222.5%22/%3E%3Ccircle cx=%22378.5%22 cy=%22284.1%22 r=%222.5%22/%3E%3Ccircle cx=%22286.8%22 cy=%22377.4%22 r=%222.5%22/%3E%3Ccircle cx=%22155.9%22 cy=%22378.5%22 r=%222.5%22/%3E%3Ccircle cx=%2262.6%22 cy=%22286.8%22 r=%222.5%22/%3E%3Ccircle cx=%2261.5%22 cy=%22155.9%22 r=%222.5%22/%3E%3Ccircle cx=%22153.2%22 cy=%2262.6%22 r=%222.5%22/%3E%3C/g%3E%3C/svg%3E'],
+  '데런': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath d=%22M204.8 26.6 L220.0 -16.0 L235.2 26.6Z%22/%3E%3Cpath d=%22M258.7 29.9 L275.4 13.3 L281.6 36.0Z%22/%3E%3Cpath d=%22M303.5 44.9 L338.0 15.6 L329.9 60.1Z%22/%3E%3Cpath d=%22M348.5 74.7 L371.3 68.7 L365.3 91.5Z%22/%3E%3Cpath d=%22M379.9 110.1 L424.4 102.0 L395.1 136.5Z%22/%3E%3Cpath d=%22M404.0 158.4 L426.7 164.6 L410.1 181.3Z%22/%3E%3Cpath d=%22M413.4 204.8 L456.0 220.0 L413.4 235.2Z%22/%3E%3Cpath d=%22M410.1 258.7 L426.7 275.4 L404.0 281.6Z%22/%3E%3Cpath d=%22M395.1 303.5 L424.4 338.0 L379.9 329.9Z%22/%3E%3Cpath d=%22M365.3 348.5 L371.3 371.3 L348.5 365.3Z%22/%3E%3Cpath d=%22M329.9 379.9 L338.0 424.4 L303.5 395.1Z%22/%3E%3Cpath d=%22M281.6 404.0 L275.4 426.7 L258.7 410.1Z%22/%3E%3Cpath d=%22M235.2 413.4 L220.0 456.0 L204.8 413.4Z%22/%3E%3Cpath d=%22M181.3 410.1 L164.6 426.7 L158.4 404.0Z%22/%3E%3Cpath d=%22M136.5 395.1 L102.0 424.4 L110.1 379.9Z%22/%3E%3Cpath d=%22M91.5 365.3 L68.7 371.3 L74.7 348.5Z%22/%3E%3Cpath d=%22M60.1 329.9 L15.6 338.0 L44.9 303.5Z%22/%3E%3Cpath d=%22M36.0 281.6 L13.3 275.4 L29.9 258.7Z%22/%3E%3Cpath d=%22M26.6 235.2 L-16.0 220.0 L26.6 204.8Z%22/%3E%3Cpath d=%22M29.9 181.3 L13.3 164.6 L36.0 158.4Z%22/%3E%3Cpath d=%22M44.9 136.5 L15.6 102.0 L60.1 110.1Z%22/%3E%3Cpath d=%22M74.7 91.5 L68.7 68.7 L91.5 74.7Z%22/%3E%3Cpath d=%22M110.1 60.1 L102.0 15.6 L136.5 44.9Z%22/%3E%3Cpath d=%22M158.4 36.0 L164.6 13.3 L181.3 29.9Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M220.0 59.0 L211.1 49.2 L220.0 39.0 L228.9 49.2Z%22/%3E%3Cpath d=%22M333.8 106.2 L334.4 92.9 L348.0 92.0 L347.1 105.6Z%22/%3E%3Cpath d=%22M381.0 220.0 L390.8 211.1 L401.0 220.0 L390.8 228.9Z%22/%3E%3Cpath d=%22M333.8 333.8 L347.1 334.4 L348.0 348.0 L334.4 347.1Z%22/%3E%3Cpath d=%22M220.0 381.0 L228.9 390.8 L220.0 401.0 L211.1 390.8Z%22/%3E%3Cpath d=%22M106.2 333.8 L105.6 347.1 L92.0 348.0 L92.9 334.4Z%22/%3E%3Cpath d=%22M59.0 220.0 L49.2 228.9 L39.0 220.0 L49.2 211.1Z%22/%3E%3Cpath d=%22M106.2 106.2 L92.9 105.6 L92.0 92.0 L105.6 92.9Z%22/%3E%3C/g%3E%3C/svg%3E'],
+  '요즈(여)': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath d=%22M220.0 26.0 Q238.5 22.8 247.9 6.5 Q229.3 9.7 220.0 26.0Z%22/%3E%3Cpath d=%22M317.0 52.0 Q334.6 58.5 350.9 49.0 Q333.2 42.5 317.0 52.0Z%22/%3E%3Cpath d=%22M388.0 123.0 Q400.0 137.4 418.8 137.4 Q406.8 122.9 388.0 123.0Z%22/%3E%3Cpath d=%22M414.0 220.0 Q417.2 238.5 433.5 247.9 Q430.3 229.3 414.0 220.0Z%22/%3E%3Cpath d=%22M388.0 317.0 Q381.5 334.6 391.0 350.9 Q397.5 333.2 388.0 317.0Z%22/%3E%3Cpath d=%22M317.0 388.0 Q302.6 400.0 302.6 418.8 Q317.1 406.8 317.0 388.0Z%22/%3E%3Cpath d=%22M220.0 414.0 Q201.5 417.2 192.1 433.5 Q210.7 430.3 220.0 414.0Z%22/%3E%3Cpath d=%22M123.0 388.0 Q105.4 381.5 89.1 391.0 Q106.8 397.5 123.0 388.0Z%22/%3E%3Cpath d=%22M52.0 317.0 Q40.0 302.6 21.2 302.6 Q33.2 317.1 52.0 317.0Z%22/%3E%3Cpath d=%22M26.0 220.0 Q22.8 201.5 6.5 192.1 Q9.7 210.7 26.0 220.0Z%22/%3E%3Cpath d=%22M52.0 123.0 Q58.5 105.4 49.0 89.1 Q42.5 106.8 52.0 123.0Z%22/%3E%3Cpath d=%22M123.0 52.0 Q137.4 40.0 137.4 21.2 Q122.9 33.2 123.0 52.0Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Ccircle cx=%22220.0%22 cy=%2249.0%22 r=%225%22/%3E%3Ccircle cx=%22264.3%22 cy=%2254.8%22 r=%222.5%22/%3E%3Ccircle cx=%22305.5%22 cy=%2271.9%22 r=%225%22/%3E%3Ccircle cx=%22340.9%22 cy=%2299.1%22 r=%222.5%22/%3E%3Ccircle cx=%22368.1%22 cy=%22134.5%22 r=%225%22/%3E%3Ccircle cx=%22385.2%22 cy=%22175.7%22 r=%222.5%22/%3E%3Ccircle cx=%22391.0%22 cy=%22220.0%22 r=%225%22/%3E%3Ccircle cx=%22385.2%22 cy=%22264.3%22 r=%222.5%22/%3E%3Ccircle cx=%22368.1%22 cy=%22305.5%22 r=%225%22/%3E%3Ccircle cx=%22340.9%22 cy=%22340.9%22 r=%222.5%22/%3E%3Ccircle cx=%22305.5%22 cy=%22368.1%22 r=%225%22/%3E%3Ccircle cx=%22264.3%22 cy=%22385.2%22 r=%222.5%22/%3E%3Ccircle cx=%22220.0%22 cy=%22391.0%22 r=%225%22/%3E%3Ccircle cx=%22175.7%22 cy=%22385.2%22 r=%222.5%22/%3E%3Ccircle cx=%22134.5%22 cy=%22368.1%22 r=%225%22/%3E%3Ccircle cx=%2299.1%22 cy=%22340.9%22 r=%222.5%22/%3E%3Ccircle cx=%2271.9%22 cy=%22305.5%22 r=%225%22/%3E%3Ccircle cx=%2254.8%22 cy=%22264.3%22 r=%222.5%22/%3E%3Ccircle cx=%2249.0%22 cy=%22220.0%22 r=%225%22/%3E%3Ccircle cx=%2254.8%22 cy=%22175.7%22 r=%222.5%22/%3E%3Ccircle cx=%2271.9%22 cy=%22134.5%22 r=%225%22/%3E%3Ccircle cx=%2299.1%22 cy=%2299.1%22 r=%222.5%22/%3E%3Ccircle cx=%22134.5%22 cy=%2271.9%22 r=%225%22/%3E%3Ccircle cx=%22175.7%22 cy=%2254.8%22 r=%222.5%22/%3E%3C/g%3E%3C/svg%3E'],
+  '요즈(남)': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22 d=%22M291.1 24.5 A208 208 0 0 1 291.1 415.5%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22 d=%22M148.9 415.5 A208 208 0 0 1 148.9 24.5%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-linecap=%22round%22 d=%22M408.8 111.0 A218 218 0 0 1 408.8 329.0%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223%22 stroke-linecap=%22round%22 d=%22M31.2 329.0 A218 218 0 0 1 31.2 111.0%22/%3E%3Ccircle cx=%22220.0%22 cy=%2212.0%22 r=%227%22/%3E%3Ccircle cx=%22220.0%22 cy=%22428.0%22 r=%227%22/%3E%3Ccircle cx=%22438.0%22 cy=%22220.0%22 r=%224%22/%3E%3Ccircle cx=%222.0%22 cy=%22220.0%22 r=%224%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M213.0 49.0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M217.0 49.0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M361.1 134.5 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M365.1 134.5 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M361.1 305.5 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M365.1 305.5 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M213.0 391.0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M217.0 391.0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M64.9 305.5 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M68.9 305.5 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3Cpath fill-rule=%22evenodd%22 d=%22M64.9 134.5 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M68.9 134.5 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0Z%22/%3E%3C/g%3E%3C/svg%3E'],
+  '가디언나이트': ['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%0A%3Cdefs%3E%3Cmask id=%22m%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22440%22 height=%22440%22%3E%3Crect width=%22440%22 height=%22440%22 fill=%22%23fff%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22186%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22156%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22/%3E%0A%3Ccircle cx=%22220%22 cy=%22220%22 r=%22144%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%0A%3Cg fill=%22%23fff%22%3E%3Cg mask=%22url%28%23m%29%22%3E%3Ccircle cx=%22220%22 cy=%22220%22 r=%22198%22/%3E%3Ccircle cx=%22220.0%22 cy=%2220.0%22 r=%2212%22/%3E%3Ccircle cx=%22281.8%22 cy=%2229.8%22 r=%2212%22/%3E%3Ccircle cx=%22337.6%22 cy=%2258.2%22 r=%2212%22/%3E%3Ccircle cx=%22381.8%22 cy=%22102.4%22 r=%2212%22/%3E%3Ccircle cx=%22410.2%22 cy=%22158.2%22 r=%2212%22/%3E%3Ccircle cx=%22420.0%22 cy=%22220.0%22 r=%2212%22/%3E%3Ccircle cx=%22410.2%22 cy=%22281.8%22 r=%2212%22/%3E%3Ccircle cx=%22381.8%22 cy=%22337.6%22 r=%2212%22/%3E%3Ccircle cx=%22337.6%22 cy=%22381.8%22 r=%2212%22/%3E%3Ccircle cx=%22281.8%22 cy=%22410.2%22 r=%2212%22/%3E%3Ccircle cx=%22220.0%22 cy=%22420.0%22 r=%2212%22/%3E%3Ccircle cx=%22158.2%22 cy=%22410.2%22 r=%2212%22/%3E%3Ccircle cx=%22102.4%22 cy=%22381.8%22 r=%2212%22/%3E%3Ccircle cx=%2258.2%22 cy=%22337.6%22 r=%2212%22/%3E%3Ccircle cx=%2229.8%22 cy=%22281.8%22 r=%2212%22/%3E%3Ccircle cx=%2220.0%22 cy=%22220.0%22 r=%2212%22/%3E%3Ccircle cx=%2229.8%22 cy=%22158.2%22 r=%2212%22/%3E%3Ccircle cx=%2258.2%22 cy=%22102.4%22 r=%2212%22/%3E%3Ccircle cx=%22102.4%22 cy=%2258.2%22 r=%2212%22/%3E%3Ccircle cx=%22158.2%22 cy=%2229.8%22 r=%2212%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E', 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22 width=%22440%22 height=%22440%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M220.0 60.0 Q208.0 48.4 220.0 36.0 Q232.0 48.4 220.0 60.0Z%22/%3E%3Cpath d=%22M314.0 90.6 Q311.1 74.1 328.2 71.1 Q330.6 88.2 314.0 90.6Z%22/%3E%3Cpath d=%22M372.2 170.6 Q379.5 155.6 395.0 163.1 Q386.9 178.4 372.2 170.6Z%22/%3E%3Cpath d=%22M372.2 269.4 Q386.9 261.6 395.0 276.9 Q379.5 284.4 372.2 269.4Z%22/%3E%3Cpath d=%22M314.0 349.4 Q330.6 351.8 328.2 368.9 Q311.1 365.9 314.0 349.4Z%22/%3E%3Cpath d=%22M220.0 380.0 Q232.0 391.6 220.0 404.0 Q208.0 391.6 220.0 380.0Z%22/%3E%3Cpath d=%22M126.0 349.4 Q128.9 365.9 111.8 368.9 Q109.4 351.8 126.0 349.4Z%22/%3E%3Cpath d=%22M67.8 269.4 Q60.5 284.4 45.0 276.9 Q53.1 261.6 67.8 269.4Z%22/%3E%3Cpath d=%22M67.8 170.6 Q53.1 178.4 45.0 163.1 Q60.5 155.6 67.8 170.6Z%22/%3E%3Cpath d=%22M126.0 90.6 Q109.4 88.2 111.8 71.1 Q128.9 74.1 126.0 90.6Z%22/%3E%3C/g%3E%3C/svg%3E']
+};
 
 // ── 뿌리직업 묶음 (표시용). 신규 직업은 여기에 추가하세요.
 const ROOT_GROUPS = [
@@ -554,7 +647,7 @@ function renderWall() {
     const hit = !q || r.jobs.some(j => rowsOf(j).rows.length || jobMatches(j.name, q)) || norm(r.name).includes(q);
     return `<button class="tile ${total ? '' : 'quiet'} ${hit ? '' : 'dim'}" data-k="${k}">
       ${reliefHtml(r.icon, r.name)}
-      ${total ? `<span class="badge" title="변경 ${total}건">${total}</span>` : ''}
+      ${total ? `<span class="badge new" title="변경 ${total}건">New</span>` : ''}
       <span class="cap">${(m => m ? `<b>${esc(m[1])}</b><span class="sex">${esc(m[2])}</span>` : `<b>${esc(r.name)}</b>`)(r.name.match(/^(.+?)(\([^)]*\))$/))}</span>
     </button>`;
   }).join('');
@@ -568,11 +661,23 @@ function renderWall() {
 // ───────── 상세 ─────────
 const view = { root: -1, job: '' };
 const hdCache = {};
+// 모바일: 직업 화면을 쓸어 올리면 위쪽을 접음 (오르내림 경계를 달리 둬서 깜빡임 방지)
+function bindCompact_() {
+  const st = $('#stage');
+  st.addEventListener('scroll', () => {
+    if (!matchMedia('(max-width:900px)').matches) return st.classList.remove('compact');
+    const y = st.scrollTop, on = st.classList.contains('compact');
+    if (!on && y > 70) st.classList.add('compact');
+    else if (on && y < 8) st.classList.remove('compact');
+  }, { passive: true });
+}
 function openRoot(k) {
   const r = ROOTS[k];
   view.root = k;
   const first = r.jobs.find(j => rowsOf(j).rows.length) || r.jobs[0];
   view.job = first.name;
+  $('#stage').classList.remove('compact');
+  $('#stage').scrollTop = 0;
   $('#stage').classList.add('on');
   $('#stage').setAttribute('aria-hidden', 'false');
   renderStage();
@@ -658,10 +763,12 @@ function startLoader() {
 }
 function setHero(j, anim) {
   const src = hdCache[j.name] || (hdReady ? j.icon : '');     // 고해상도가 오기 전엔 흐린 이미지를 띄우지 않음
-  const cls = 'hero relief' + (anim ? ' anim' : '');
-  $('#hero').outerHTML = src
-    ? `<div class="${cls}" id="hero" style="--m:url('${src}')"><i></i></div>`
-    : `<div class="${cls}" id="hero"></div>`;
+  const r = ROOTS[view.root] || {};
+  const [ring, on] = ROOT_RINGS[r.name] || ROOT_RINGS['실린'];
+  $('#hero').outerHTML = `<div class="hero medal${anim ? ' anim' : ''}" id="hero">
+      <div class="relief" style="--m:url('${ring}')"><i></i></div><div class="field"></div>
+      <div class="relief" style="--m:url('${on}')"><i></i></div>
+      ${src ? `<div class="relief mi" style="--m:url('${src}')"><i></i></div>` : ''}</div>`;
 }
 let shownKey_ = '';
 function renderStage() {
@@ -683,14 +790,18 @@ function renderStage() {
   const cur = DATA.current || {};
   $('#panel').innerHTML = `
     <div class="rtop"><span>${esc(cur.date || '')}</span><button class="close" id="close" aria-label="닫기">✕</button></div>
+    <div class="pbody">
     <div class="orn">${esc(r.name)}</div>
-    <h2 class="jname">${esc(j.name)}</h2>
+    <div class="jtitle">${reliefHtml(hdCache[j.name] || j.icon, j.name)}<h2 class="jname">${esc(j.name)}</h2></div>
     ${rows.length ? `<div class="orn">패치 내역</div><div class="jsub">변경 ${rows.length}건</div><div class="items">${rows.map(itemHtml).join('')}</div>` : '<div class="none-msg">이번 업데이트에서 바뀐 수치가 없습니다.</div>'}
-    ${extra.length ? `<div class="notes"><details><summary>안내 문구 ${extra.length}개</summary><ul>${extra.map(n => `<li>${esc(n.desc)}</li>`).join('')}</ul></details></div>` : ''}`;
+    ${extra.length ? `<div class="notes"><details><summary>안내 문구 ${extra.length}개</summary><ul>${extra.map(n => `<li>${esc(n.desc)}</li>`).join('')}</ul></details></div>` : ''}
+    </div>`;
   $('#close').onclick = closeStage;
   const panel = $('#panel');
   if (changed) {
     panel.scrollTop = 0;
+    const st = $('#stage');                           // 모바일에서 접힌 상태면 접힌 채로 새 직업의 맨 위로
+    if (st.classList.contains('compact')) st.scrollTop = Math.max(12, $('.stage .right').offsetTop - $('.stage .left').offsetHeight);
     panel.querySelectorAll('.jsub,.row,.none-msg,.notes').forEach((el, i) => el.style.setProperty('--i', i));
     panel.classList.remove('anim'); void panel.offsetWidth; panel.classList.add('anim');   // 애니메이션 다시 시작
   } else panel.classList.remove('anim');                       // 검색 등으로 다시 그릴 땐 움직이지 않음
@@ -716,6 +827,7 @@ function init() {
   $('#patchSel').onchange = e => { window.top.location.href = DATA.appUrl + '?patch=' + e.target.value; };
   $('#q').oninput = e => { state.q = e.target.value; render(); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStage(); });
+  bindCompact_();
   render();
   startLoader();
 }
