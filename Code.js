@@ -478,3 +478,15 @@ function esc_(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 function getJobIconHD(name) {
   return (typeof JOB_ICON_HD !== 'undefined' && JOB_ICON_HD[name]) || '';
 }
+
+/** 페이지가 열리자마자 고해상도 직업 아이콘 전체를 한 번에 미리 받음 (상세 화면에서 바로 선명하게) */
+function getAllJobIconsHD() {
+  return typeof JOB_ICON_HD !== 'undefined' ? JOB_ICON_HD : {};
+}
+
+/** 로딩 화면용: 고해상도 직업 아이콘을 나눠서 받음 (받은 만큼 진행률 표시) */
+function getJobIconsHDBatch(names) {
+  const out = {};
+  (names || []).forEach(n => { if (typeof JOB_ICON_HD !== 'undefined' && JOB_ICON_HD[n]) out[n] = JOB_ICON_HD[n]; });
+  return out;
+}

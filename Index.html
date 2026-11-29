@@ -49,26 +49,27 @@
     box-shadow:inset -1px 0 0 var(--seam),inset 0 -1px 0 var(--seam);transition:background .4s}
   .tile:hover{background:rgba(255,255,255,.35)}
   .tile.blank{cursor:default} .tile.blank:hover{background:none}
-  .tile .relief{width:min(46%,170px);aspect-ratio:1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .tile .relief{width:min(54%,200px);aspect-ratio:1;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .tile:hover .relief{transform:translateY(-3px) scale(1.03)}
   .tile .cap{text-align:center;line-height:1.5}
   .tile .cap b{display:block;font-weight:500;font-size:15px;letter-spacing:.12em;color:var(--ink)}
   .tile .cap small{font-family:var(--caps);font-size:11px;letter-spacing:.2em;color:var(--ink3)}
-  .tile.quiet .relief{opacity:.55} .tile.quiet .cap b{color:var(--ink2)}
+  .tile.quiet .cap b{color:var(--ink2)}
   .tile.dim{opacity:.18;pointer-events:none}
 
   /* 부조 효과: 아이콘 모양으로 석고를 깎아낸 듯 (빛은 왼쪽 위) */
+  /* A안 · 깊게 새기기: 그림자를 진하게, 석고 면의 명암 차를 크게 */
   .relief{position:relative;
-    filter:drop-shadow(-1px -1px 0 rgba(255,255,255,.95)) drop-shadow(2px 3px 2px rgba(70,58,40,.22))
-           drop-shadow(10px 16px 22px rgba(70,58,40,.13))}
+    filter:drop-shadow(-1.5px -1.5px 0 #fff) drop-shadow(2px 3px 1.5px rgba(60,46,28,.38))
+           drop-shadow(5px 8px 8px rgba(60,46,28,.18)) drop-shadow(14px 22px 26px rgba(60,46,28,.14))}
   .relief i{position:absolute;inset:0;display:block;
-    background:linear-gradient(145deg,#fdfcf9 0%,#f1efe9 45%,#d9d4ca 100%);
+    background:linear-gradient(145deg,#ffffff 0%,#f0ece4 40%,#cfc7b8 100%);
     -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
   .relief.txt{display:flex;align-items:center;justify-content:center;font-size:42px;color:#d9d4ca;
     text-shadow:-1px -1px 0 #fff,2px 3px 4px rgba(70,58,40,.25)}
 
   /* ───────── 상세: 왼쪽 큰 부조, 오른쪽 기록 패널 ───────── */
-  .stage{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:1fr minmax(380px,40%);
+  .stage{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:1fr minmax(420px,46%);
     background:var(--wall);opacity:0;pointer-events:none;transition:opacity .45s}
   .stage.on{opacity:1;pointer-events:auto}
   .stage .left{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:40px;
@@ -97,37 +98,60 @@
   .items{padding:0}
   .row{border-top:1px solid rgba(80,70,55,.12)}
   .row:first-child{border-top:0}
-  .row>summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:12px 2px;cursor:pointer;list-style:none}
+  .row>summary{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:0 10px;padding:13px 2px;
+    cursor:pointer;list-style:none;white-space:nowrap;font-size:16px}
   .row>summary::-webkit-details-marker{display:none}
   .row>summary:hover{background:rgba(255,255,255,.35)}
   .row .who{min-width:0;flex:0 1 auto;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden}
-  .row .sk{font-weight:600;font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
-  .row .tg{font-size:11px;padding:1px 8px;border-radius:2px;background:rgba(138,109,51,.07);color:var(--gold);
+  .row .sk{font-weight:600;font-size:1em;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+  .row .tg{font-size:.72em;padding:1px 8px;border-radius:2px;background:rgba(138,109,51,.07);color:var(--gold);
     border:1px solid rgba(138,109,51,.35);overflow:hidden;text-overflow:ellipsis}
-  .row .kind{font-size:12px;color:var(--ink3);white-space:nowrap}
-  .row .chips{display:flex;flex-wrap:wrap;gap:6px 14px;flex-basis:100%}
-  .kv{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .kw{font-size:13px;color:var(--ink2)}
-  .c{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:2px 9px;border-radius:999px;
+  .row .kind{font-size:.8em;color:var(--ink3);white-space:nowrap}
+  .row .chips{display:flex;flex-wrap:nowrap;gap:0 12px;flex:none}
+  .row .who{flex:none}
+  .kv{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
+  .kw{font-size:.9em;color:var(--ink2)}
+  .c{display:inline-flex;align-items:center;gap:4px;font-size:.86em;padding:2px 9px;border-radius:999px;
     border:1px solid rgba(80,70,55,.2);background:rgba(255,255,255,.55);white-space:nowrap;color:var(--ink2)}
-  .c i{font-style:normal;font-size:11px;margin-left:2px}
+  .c i{font-style:normal;font-size:.85em;margin-left:2px}
   .c s{color:var(--ink3);text-decoration:none}
   .c .to{color:var(--ink3);margin:0 3px}
   .c b{font-weight:700;color:var(--ink)}
-  .c .vb{margin-left:4px;font-size:12px;color:var(--ink2)}
+  .c .vb{margin-left:4px;font-size:.95em;color:var(--ink2)}
   .c.good{border-color:rgba(31,157,99,.45)} .c.good i{color:var(--good)}
   .c.bad{border-color:rgba(201,74,74,.45)} .c.bad i{color:var(--bad)}
   .c.neu{color:var(--ink3)}
-  .raw{margin:0 2px 12px;padding:10px 12px;font-size:12.5px;background:rgba(255,255,255,.5);border-left:2px solid rgba(80,70,55,.2)}
+  .raw{text-align:left;margin:0 2px 12px;padding:10px 12px;font-size:12.5px;background:rgba(255,255,255,.5);border-left:2px solid rgba(80,70,55,.2)}
   .raw div{margin:2px 0} .raw b{display:inline-block;width:34px;color:var(--ink3);font-weight:500}
   .raw mark{background:rgba(201,164,74,.25);color:var(--ink);padding:0 2px}
   .raw .desc{color:var(--ink3);margin-bottom:4px}
-  .notes{margin-top:18px;font-size:12px;color:var(--ink3)}
+  .notes{margin-top:18px;font-size:12px;color:var(--ink3);text-align:center}
+  .notes ul{text-align:left}
   .notes summary{cursor:pointer;letter-spacing:.06em}
   .notes li{margin:4px 0} .notes ul{margin:6px 0 0;padding-left:18px}
   .ico{display:none}   /* 줄 앞 작은 아이콘은 쓰지 않음 */
   .empty{padding:calc(var(--hdr) + 80px) 0;text-align:center;color:var(--ink3)}
 
+
+  /* ───────── 로딩 화면: 석판에 부조가 새겨지며 0→100% ───────── */
+  .loader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+    background:radial-gradient(70% 60% at 50% 45%,rgba(255,255,255,.65),rgba(255,255,255,0) 70%),var(--wall);
+    transition:opacity .9s ease,visibility .9s}
+  .loader.done{opacity:0;visibility:hidden}
+  .ld-brand{font-family:var(--caps);font-size:12px;letter-spacing:.42em;color:var(--ink2);text-transform:uppercase}
+  .ld-brand b{font-weight:600;color:var(--ink)}
+  .ld-stone{position:relative;width:min(34vh,260px);aspect-ratio:1}
+  .ld-stone .relief{position:absolute;inset:0;opacity:0;transform:scale(.97);transition:opacity 1.1s ease,transform 1.1s ease}
+  .ld-stone .relief.on{opacity:var(--carve,.35);transform:none}
+  .ld-num{font-family:var(--caps);font-size:64px;font-weight:500;line-height:1;color:var(--ink);letter-spacing:.04em;
+    font-variant-numeric:lining-nums tabular-nums}
+  .ld-num small{font-size:22px;color:var(--ink3);margin-left:4px}
+  .ld-bar{width:min(320px,60vw);height:1px;background:rgba(80,70,55,.15);position:relative;overflow:hidden}
+  .ld-bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink2)}
+  .ld-msg{font-size:11px;letter-spacing:.28em;color:var(--ink3)}
+  /* 로딩 후 벽 부조가 차례로 떠오름 */
+  .wall.enter .tile{opacity:0;transform:translateY(10px)}
+  .wall.enter.go .tile{opacity:1;transform:none;transition:opacity .9s ease,transform .9s ease}
   @media (max-width:900px){
     header{flex-wrap:wrap;height:auto;padding:10px 16px;gap:8px 14px}
     :root{--hdr:96px}
@@ -145,7 +169,7 @@
 <body>
 <header>
   <div class="brand"><b>Lost Ark</b> · 밸런스 패치</div>
-  <span class="meta" id="meta"></span><span class="meta" title="화면 코드 버전">· 화면 v1128-1710</span>
+  <span class="meta" id="meta"></span><span class="meta" title="화면 코드 버전">· 화면 v1129-1150</span>
   <span class="spacer"></span>
   <select id="patchSel" aria-label="패치 선택"></select>
   <input type="search" id="q" placeholder="직업·약어·스킬 (예: 홀나)">
@@ -153,7 +177,14 @@
     <label><input type="checkbox" id="onlyNum"> 수치 변경만</label></span>
   <span class="nav"><a id="src" href="#" target="_blank" rel="noopener">공지 원문</a><a id="rss" href="#" target="_blank">RSS</a></span>
 </header>
-<main class="wall" id="main"></main>
+<div class="loader" id="loader" aria-label="불러오는 중">
+  <div class="ld-brand"><b>Lost Ark</b> · 밸런스 패치</div>
+  <div class="ld-stone" id="ldStone"></div>
+  <div class="ld-num"><span id="ldNum">0</span><small>%</small></div>
+  <div class="ld-bar"><i id="ldBar"></i></div>
+  <div class="ld-msg" id="ldMsg">석판을 새기는 중</div>
+</div>
+<main class="wall enter" id="main"></main>
 
 <section class="stage" id="stage" aria-hidden="true">
   <div class="left">
@@ -461,17 +492,84 @@ function closeStage() {
   $('#stage').setAttribute('aria-hidden', 'true');
   view.root = -1;
 }
-function setHero(j) {
-  const hero = $('#hero');
-  const apply = src => { hero.outerHTML = `<div class="hero ${src ? 'relief' : 'relief txt'}" id="hero" ${src ? `style="--m:url('${src}')"` : ''}>${src ? '<i></i>' : esc(j.name.slice(0, 1))}</div>`; };
-  apply(hdCache[j.name] || j.icon);
-  if (!hdCache[j.name] && window.google && google.script && google.script.run) {
-    google.script.run.withSuccessHandler(src => {
-      if (!src) return;
-      hdCache[j.name] = src;
-      if (view.job === j.name) apply(src);          // 고해상도로 교체
-    }).getJobIconHD(j.name);
+let hdReady = false;
+
+// 로딩: 고해상도 직업 아이콘을 5개씩 나눠 받고, 받은 만큼 진행률을 올림
+function startLoader() {
+  const names = [...new Set(ROOT_GROUPS.flatMap(r => r[1]))];
+  const BATCH = 5, total = names.length + 2;      // +2: 글꼴 · 벽 아이콘 준비
+  let done = 0, shown = 0, finished = false;
+  const t0 = Date.now(), MIN_MS = 1600;             // 너무 순식간에 끝나지 않도록 최소 시간
+  const stone = $('#ldStone');
+  const roots = ROOTS.filter(r => r.icon);
+  stone.innerHTML = roots.map(r => `<div class="relief" style="--m:url('${r.icon}')"><i></i></div>`).join('');
+  const slabs = stone.querySelectorAll('.relief');
+  let k = 0;
+  const cycle = () => { slabs.forEach((el, i) => el.classList.toggle('on', i === k % slabs.length)); k++; };
+  cycle();
+  const timer = setInterval(cycle, 1300);
+
+  const decode = src => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = src; if (im.decode) im.decode().then(res, res); });
+  const step = () => { done++; };
+  const target = () => Math.min(100, Math.round(done / total * 100));
+
+  const tick = () => {
+    const goal = finished ? 100 : Math.min(target(), 96);
+    const timeCap = Math.min(100, (Date.now() - t0) / MIN_MS * 100);
+    shown += (Math.min(goal, timeCap) - shown) * 0.08;
+    if (Math.min(goal, timeCap) - shown < 0.4) shown = Math.min(goal, timeCap);
+    const n = Math.floor(shown);
+    $('#ldNum').textContent = n;
+    $('#ldBar').style.width = n + '%';
+    stone.style.setProperty('--carve', (0.35 + 0.65 * n / 100).toFixed(2));   // 진행될수록 부조가 또렷해짐
+    if (n >= 100) return finish();
+    requestAnimationFrame(tick);
+  };
+  const finish = () => {
+    clearInterval(timer);
+    $('#ldMsg').textContent = '완료';
+    hdReady = true;
+    setTimeout(() => {
+      $('#loader').classList.add('done');
+      const wall = $('#main');
+      wall.querySelectorAll('.tile').forEach((t, i) => { t.style.transitionDelay = (i * 45) + 'ms'; });
+      requestAnimationFrame(() => wall.classList.add('go'));
+      setTimeout(() => { wall.classList.remove('enter', 'go'); wall.querySelectorAll('.tile').forEach(t => t.style.transitionDelay = ''); }, 2200);
+    }, 350);
+  };
+  const complete = () => { finished = true; };
+
+  // 1) 글꼴, 2) 벽(뿌리) 아이콘 디코딩
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(step, step);
+  Promise.all(roots.map(r => decode(r.icon))).then(step, step);
+
+  // 3) 고해상도 직업 아이콘 (5개씩 병렬)
+  const jobs = [];
+  if (window.google && google.script && google.script.run) {
+    for (let i = 0; i < names.length; i += BATCH) {
+      const part = names.slice(i, i + BATCH);
+      jobs.push(new Promise(res => {
+        google.script.run
+          .withSuccessHandler(map => {
+            Object.assign(hdCache, map || {});
+            Promise.all(Object.values(map || {}).map(decode)).then(() => { part.forEach(step); res(); });
+          })
+          .withFailureHandler(() => { part.forEach(step); res(); })
+          .getJobIconsHDBatch(part);
+      }));
+    }
+  } else {
+    names.forEach(step);
   }
+  Promise.all(jobs).then(complete);
+  setTimeout(complete, 15000);                      // 안전장치: 15초 지나면 그냥 진행
+  requestAnimationFrame(tick);
+}
+function setHero(j) {
+  const src = hdCache[j.name] || (hdReady ? j.icon : '');     // 고해상도가 오기 전엔 흐린 이미지를 띄우지 않음
+  $('#hero').outerHTML = src
+    ? `<div class="hero relief" id="hero" style="--m:url('${src}')"><i></i></div>`
+    : `<div class="hero relief" id="hero"></div>`;
 }
 function renderStage() {
   const r = ROOTS[view.root]; if (!r) return;
@@ -493,7 +591,18 @@ function renderStage() {
     ${extra.length ? `<div class="notes"><details><summary>안내 문구 ${extra.length}개</summary><ul>${extra.map(n => `<li>${esc(n.desc)}</li>`).join('')}</ul></details></div>` : ''}`;
   $('#close').onclick = closeStage;
   $('#panel').scrollTop = 0;
+  fitRows();
 }
+
+// 패치 요소 하나 = 한 줄. 패널 폭을 넘으면 그 줄만 글자를 줄여서 맞춤 (최소 11px)
+function fitRows() {
+  document.querySelectorAll('#panel .row>summary').forEach(el => {
+    let size = 16;
+    el.style.fontSize = size + 'px';
+    while (el.scrollWidth > el.clientWidth + 1 && size > 11) { size -= 0.5; el.style.fontSize = size + 'px'; }
+  });
+}
+window.addEventListener('resize', () => { if (view.root >= 0) fitRows(); });
 
 function render() {
   renderWall();
@@ -513,6 +622,7 @@ function init() {
   $('#q').oninput = e => { state.q = e.target.value; render(); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStage(); });
   render();
+  startLoader();
 }
 init();
 </script>
