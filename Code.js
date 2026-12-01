@@ -335,6 +335,26 @@ function doGet(e) {
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
+/** 웹페이지 '버그신고' → 메일 발송 (너무 잦은 신고는 10분에 10건으로 제한) */
+function sendBugReport(report) {
+  const text = String((report && report.text) || '').trim().slice(0, 3000);
+  if (!text) throw new Error('버그설명을 입력해 주세요.');
+  const cache = CacheService.getScriptCache();
+  const n = Number(cache.get('bugReportCount') || 0);
+  if (n >= 10) throw new Error('신고가 많아 잠시 후 다시 시도해 주세요.');
+  cache.put('bugReportCount', String(n + 1), 600);
+  const now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+  MailApp.sendEmail({
+    to: 'gytjd5501@naver.com',
+    subject: '[LOA:PATCH 버그신고] ' + text.split('\n')[0].slice(0, 40),
+    body: text + '\n\n────────\n시각: ' + now +
+      '\n페이지: ' + String(report.page || '').slice(0, 300) +
+      '\n브라우저: ' + String(report.ua || '').slice(0, 300),
+    name: 'LOA:PATCH 버그신고'
+  });
+  return true;
+}
+
 function getViewData_(patchId) {
   const ss = getSpreadsheet_();
   const patches = readRows_(ss.getSheetByName(CONFIG.SHEET_PATCHES))

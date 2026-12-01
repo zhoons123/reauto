@@ -47,7 +47,26 @@
     color:#66645c;text-decoration:none;text-shadow:0 1px 0 rgba(255,255,255,.7);white-space:nowrap;padding:4px 2px;transition:color .25s}
   .hbtn:hover{color:var(--gold)}
   .hbtn svg{width:15px;height:15px;fill:currentColor}
+  button.hbtn{border:0;background:none;cursor:pointer}
   .meta,#patchSel{display:none}
+
+  /* 버그 신고 창 */
+  .bugdlg{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;
+    background:rgba(43,40,35,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .bugdlg.open{display:flex}
+  .bugbox{width:min(440px,100%);background:var(--wall);border:1px solid rgba(58,57,52,.16);border-radius:6px;
+    box-shadow:0 18px 50px rgba(40,36,28,.22);padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
+  .bugbox h2{margin:0;font:600 15px var(--serif);letter-spacing:.14em;color:var(--ink)}
+  .bugbox textarea{width:100%;min-height:150px;resize:vertical;font:14px/1.6 var(--serif);color:var(--ink);
+    background:rgba(255,255,255,.6);border:1px solid rgba(58,57,52,.22);border-radius:4px;padding:10px 12px;outline:none}
+  .bugbox textarea:focus{border-color:var(--gold)}
+  .bugrow{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+  .bugmsg{flex:1;font-size:12px;color:var(--ink2)}
+  .bugmsg.err{color:var(--bad)} .bugmsg.ok{color:var(--good)}
+  .bugbox button{font:500 13px var(--serif);letter-spacing:.12em;padding:7px 16px;border-radius:4px;cursor:pointer}
+  .bugbox .cancel{background:none;border:1px solid rgba(58,57,52,.22);color:var(--ink2)}
+  .bugbox .send{background:var(--ink);border:1px solid var(--ink);color:var(--wall)}
+  .bugbox .send:disabled{opacity:.5;cursor:default}
 
   /* ───────── 벽 (뿌리직업 부조) : 한 줄 5개, 한 화면 2줄 ───────── */
   .wall{display:grid;grid-template-columns:repeat(5,1fr);padding-top:var(--hdr)}
@@ -275,8 +294,20 @@
     <label class="hsearch"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg>
       <input type="search" id="q" placeholder="직업 · 약어 · 스킬"></label>
     <a class="hbtn" id="src" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M212.24,83.76l-56-56A6,6,0,0,0,152,26H56A14,14,0,0,0,42,40V216a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V88A6,6,0,0,0,212.24,83.76ZM158,46.48,193.52,82H158ZM200,218H56a2,2,0,0,1-2-2V40a2,2,0,0,1,2-2h90V88a6,6,0,0,0,6,6h50V216A2,2,0,0,1,200,218Zm-34-82a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,136Zm0,32a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,168Z"/></svg><span>공지 원문</span></a>
+    <button type="button" class="hbtn" id="bugBtn"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill-rule="evenodd" d="M128,24a104,104,0,1,0,104,104A104,104,0,0,0,128,24Zm0,196a92,92,0,1,1,92-92A92.1,92.1,0,0,1,128,220Zm-6-84V80a6,6,0,0,1,12,0v56a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,172Z"/></svg><span>버그신고</span></button>
   </span>
 </header>
+<div class="bugdlg" id="bugDlg" role="dialog" aria-modal="true" aria-labelledby="bugTitle">
+  <div class="bugbox">
+    <h2 id="bugTitle">버그신고</h2>
+    <textarea id="bugText" maxlength="3000" placeholder="버그설명"></textarea>
+    <div class="bugrow">
+      <span class="bugmsg" id="bugMsg"></span>
+      <button type="button" class="cancel" id="bugCancel">닫기</button>
+      <button type="button" class="send" id="bugSend">전송하기</button>
+    </div>
+  </div>
+</div>
 <div class="loader" id="loader" aria-label="불러오는 중">
   <div class="ld-brand">LOA<i>:</i>PATCH</div>
   <div class="ld-stone" id="ldStone"></div>
@@ -832,6 +863,28 @@ function init() {
   startLoader();
 }
 init();
+// ── 버그신고 ──
+(() => {
+  const dlg = document.getElementById('bugDlg'), txt = document.getElementById('bugText');
+  const send = document.getElementById('bugSend'), msg = document.getElementById('bugMsg');
+  const setMsg = (t, cls) => { msg.textContent = t; msg.className = 'bugmsg' + (cls ? ' ' + cls : ''); };
+  const open = () => { dlg.classList.add('open'); setMsg(''); send.disabled = false; txt.focus(); };
+  const close = () => dlg.classList.remove('open');
+  document.getElementById('bugBtn').addEventListener('click', open);
+  document.getElementById('bugCancel').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && dlg.classList.contains('open')) close(); });
+  send.addEventListener('click', () => {
+    const text = txt.value.trim();
+    if (!text) { setMsg('버그설명을 입력해 주세요.', 'err'); txt.focus(); return; }
+    if (!(window.google && google.script && google.script.run)) { setMsg('전송할 수 없는 환경이에요.', 'err'); return; }
+    send.disabled = true; setMsg('전송 중…');
+    google.script.run
+      .withSuccessHandler(() => { txt.value = ''; setMsg('전송했어요. 감사합니다!', 'ok'); setTimeout(close, 1400); })
+      .withFailureHandler(err => { send.disabled = false; setMsg((err && err.message) || '전송에 실패했어요.', 'err'); })
+      .sendBugReport({ text, page: location.href, ua: navigator.userAgent });
+  });
+})();
 </script>
 </body>
 </html>
